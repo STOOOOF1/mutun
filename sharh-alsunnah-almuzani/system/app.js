@@ -556,7 +556,14 @@ const dz=$('dz');dz.ondragover=e=>{e.preventDefault()};dz.ondrop=e=>{e.preventDe
 $('pg').onclick=()=>{const t=$('px').value;if(!t.trim()){$('ie').textContent='ألصق النص في المربع أولًا.';return}$('ie').textContent='';$('ie2').textContent='';report(parse(t))};
 
 /* فتح نسخة الجهاز أولًا إن تأخر الاتصال */
-async function local(){if(ready)return;const m=await stored(owner());if(ready)return;dead=ls.get('dead:'+owner(),{});for(const[k,n]of m)if(!notes.has(k)&&!dead[k])notes.set(k,n);start();list();booksLocal()}
+async function local(){if(ready)return;const m=await stored(owner());if(ready)return;dead=ls.get('dead:'+owner(),{});for(const[k,n]of m)if(!notes.has(k)&&!dead[k])notes.set(k,n);
+  /* الاستضافة المستقلة: تعليقات الدرس المحفوظة بجانب النظام تظهر تلقائيًا أول مرة، ثم تبقى نسخة الجهاز هي الأصل */
+  if(!window.claude?.use&&!ls.get('seeded-notes')){try{const r=await fetch('../notes/backup.json');if(r.ok){const j=await r.json();let k=0;
+    (j.notes||[]).forEach((x,i)=>{if(typeof x?.body!=='string')return;try{JSON.parse(x.body)}catch{return}
+      const o={title:String(x.title||''),body:x.body};if([...notes.values()].some(n=>same2(n,o)))return;
+      const n={...o,id:'seed'+(i+1),updated:+x.updated||Date.now()};notes.set(n.id,n);put(n);k++});
+    ls.set('seeded-notes',1);if(k&&!ls.get('cur'))ls.set('cur','seed1')}}catch{}}
+  start();list();booksLocal()}
 async function join(){
   if(sub||!window.claude?.use)return;const me=joining={};
   try{

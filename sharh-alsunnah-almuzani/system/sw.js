@@ -1,5 +1,5 @@
 // يحفظ ملفات الصفحة في الجهاز لتفتح دون إنترنت. غيّر رقم النسخة عند كل تحديث.
-const V='sharh-alsunnah-v1';
+const V='sharh-alsunnah-v2';
 const FILES=['./','index.html','app.js','tiptap.js','docx.js','fflate.js','manifest.webmanifest','icons/icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('sharh-alsunnah-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
