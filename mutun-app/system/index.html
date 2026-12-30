@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>شرح السنة للمزني</title>
+<meta name="description" content="قارئ كتب عربية بجانبه محرر لكتابة الفوائد، يبدأ بشرح السنة للمزني.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b8354">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* ألوان ومقاسات «الكود السعودي»: الأخضر SA، والرماديات، والحواف 4 و8 */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0d121c);--soft:light-dark(#f9fafb,#111927);--mute:light-dark(#f3f4f6,#1f2a37);--line:light-dark(#e5e7eb,#384250);--inp:light-dark(#9da4ae,#6c737f);
+--ink:light-dark(#161616,#fff);--ink2:light-dark(#384250,#d2d6db);--ink3:light-dark(#4d5761,#9da4ae);
+--pri:#1b8354;--prih:#166a45;--brand:light-dark(#1b8354,#54c08a);--tint:light-dark(#f3fcf6,#092a1e);--tint2:light-dark(#dff6e7,#104631);--gold:light-dark(#fae996,#6e3c00);--err:light-dark(#b42318,#f97066);
+--sh:0 12px 16px -4px light-dark(#10182826,#000a),0 0 0 1px var(--line)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none;pointer-events:none}.flip{transform:scaleX(-1)}
+.ib{width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:4px;background:none;color:var(--ink2);cursor:pointer;touch-action:manipulation}
+.ib:hover{background:var(--mute)}.ib[aria-pressed=true]{background:var(--tint2);color:var(--brand)}.ib:disabled{opacity:.38;cursor:default}
+.sel{height:40px;border:1px solid var(--inp);border-radius:4px;background:var(--bg);padding:0 10px;text-overflow:ellipsis}
+.btn{height:40px;border:0;border-radius:4px;background:var(--pri);color:#fff;font-weight:500;padding:0 16px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}.btn:hover{background:var(--prih)}
+.btn.sec{background:var(--mute);color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+@media (pointer:coarse){.ib,.sel,.btn{height:44px}.ib{width:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg hidden><symbol id="i-message-square" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol>
+<symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" /></symbol>
+<symbol id="i-redo-2" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5" /> <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13" /></symbol>
+<symbol id="i-bold" viewBox="0 0 24 24"><path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8" /></symbol>
+<symbol id="i-italic" viewBox="0 0 24 24"><line x1="19" x2="10" y1="4" y2="4" /> <line x1="14" x2="5" y1="20" y2="20" /> <line x1="15" x2="9" y1="4" y2="20" /></symbol>
+<symbol id="i-underline" viewBox="0 0 24 24"><path d="M6 4v6a6 6 0 0 0 12 0V4" /> <line x1="4" x2="20" y1="20" y2="20" /></symbol>
+<symbol id="i-strikethrough" viewBox="0 0 24 24"><path d="M16 4H9a3 3 0 0 0-2.83 4" /> <path d="M14 12a4 4 0 0 1 0 8H6" /> <line x1="4" x2="20" y1="12" y2="12" /></symbol>
+<symbol id="i-superscript" viewBox="0 0 24 24"><path d="M13 17 3 7" /> <path d="M21 10h-3.5a.5.5 0 0 1-.5-.5c0-2.68 4-2.932 4-5.5a2 2 0 0 0-2-2 2.5 2.5 0 0 0-2 1" /> <path d="M3 17 13 7" /></symbol>
+<symbol id="i-subscript" viewBox="0 0 24 24"><path d="M13 17 3 7" /> <path d="M21 22h-3.5a.5.5 0 0 1-.5-.5c0-2.68 4-2.932 4-5.5a2 2 0 0 0-2-2 2.5 2.5 0 0 0-2 1" /> <path d="M3 17 13 7" /></symbol>
+<symbol id="i-highlighter" viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3" /> <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" /></symbol>
+<symbol id="i-baseline" viewBox="0 0 24 24"><path d="M4 20h16" /> <path d="m6 16 6-12 6 12" /> <path d="M8 12h8" /></symbol>
+<symbol id="i-remove-formatting" viewBox="0 0 24 24"><path d="M4 7V4h16v3" /> <path d="M5 20h6" /> <path d="M13 4 8 20" /> <path d="m15 15 5 5" /> <path d="m20 15-5 5" /></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /></symbol>
+<symbol id="i-list-ordered" viewBox="0 0 24 24"><path d="M11 5h10" /> <path d="M11 12h10" /> <path d="M11 19h10" /> <path d="M4 4h1v5" /> <path d="M4 9h2" /> <path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02" /></symbol>
+<symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol>
+<symbol id="i-indent-increase" viewBox="0 0 24 24"><path d="M21 5H11" /> <path d="M21 12H11" /> <path d="M21 19H11" /> <path d="m3 8 4 4-4 4" /></symbol>
+<symbol id="i-indent-decrease" viewBox="0 0 24 24"><path d="M21 5H11" /> <path d="M21 12H11" /> <path d="M21 19H11" /> <path d="m7 8-4 4 4 4" /></symbol>
+<symbol id="i-pilcrow-right" viewBox="0 0 24 24"><path d="M10 3v11" /> <path d="M10 9H7a1 1 0 0 1 0-6h8" /> <path d="M14 3v11" /> <path d="m18 14 4 4H2" /> <path d="m22 18-4 4" /></symbol>
+<symbol id="i-pilcrow-left" viewBox="0 0 24 24"><path d="M14 3v11" /> <path d="M14 9h-3a3 3 0 0 1 0-6h9" /> <path d="M18 3v11" /> <path d="M22 18H2l4-4" /> <path d="m6 22-4-4" /></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /> <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /> <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /> <path d="m9 15 6-6" /></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><path d="M12 3v18" /> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M3 15h18" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+<symbol id="i-maximize-2" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="m21 3-7 7" /> <path d="m3 21 7-7" /> <path d="M9 21H3v-6" /></symbol>
+<symbol id="i-minimize-2" viewBox="0 0 24 24"><path d="m14 10 7-7" /> <path d="M20 10h-6V4" /> <path d="m3 21 7-7" /> <path d="M4 14h6v6" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-a-large-small" viewBox="0 0 24 24"><path d="m15 16 2.536-7.328a1.02 1.02 1 0 1 1.928 0L22 16" /> <path d="M15.697 14h5.606" /> <path d="m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16" /> <path d="M3.304 13h6.392" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+<symbol id="i-square-pen" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /> <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" /></symbol>
+<symbol id="i-columns-2" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M12 3v18" /></symbol>
+<symbol id="i-square-arrow-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="m12 8-4 4 4 4" /> <path d="M16 12H8" /></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6" /> <path d="m8 6-6 6 6 6" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-align-right" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M21 12H9" /> <path d="M21 19H7" /></symbol>
+<symbol id="i-align-left" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M15 12H3" /> <path d="M17 19H3" /></symbol>
+<symbol id="i-align-center" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M17 12H7" /> <path d="M19 19H5" /></symbol>
+<symbol id="i-align-justify" viewBox="0 0 24 24"><path d="M3 5h18" /> <path d="M3 12h18" /> <path d="M3 19h18" /></symbol>
+</svg>
+<style>
+#app{height:var(--vh,100%);display:grid;grid-template-rows:auto minmax(0,1fr);padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+#top{display:flex;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--bg)}
+#top h1{font-size:20px;font-weight:700;line-height:1.3;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lib{display:flex;align-items:center;gap:6px;max-width:100%;border:0;background:none;padding:0 8px;margin-inline-start:-8px;height:44px;border-radius:4px;font-weight:700;cursor:pointer}#lib:hover{background:var(--mute)}#lib span{overflow:hidden;text-overflow:ellipsis}
+.sw{display:flex;background:var(--mute);border-radius:8px;padding:4px;gap:2px}
+.sw button{height:36px;border:0;border-radius:4px;background:none;padding:0 12px;display:flex;align-items:center;gap:6px;color:var(--ink2);cursor:pointer;font-weight:500}
+.sw button[aria-pressed=true]{background:var(--bg);color:var(--brand);box-shadow:0 1px 3px #1018281f}
+#main{display:grid;min-height:0;grid-template-columns:minmax(0,calc(var(--split,50)*1%)) 13px minmax(0,1fr)}
+.pane{display:flex;flex-direction:column;min-height:0;container-type:inline-size;background:var(--bg)}
+.bar{display:flex;align-items:center;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line)}.bar .sel{flex:1}
+#div{border:0;background:var(--mute);cursor:col-resize;touch-action:none;display:grid;place-items:center;padding:0;border-inline:1px solid var(--line)}
+#div::before{content:"";width:4px;height:44px;border-radius:4px;background:var(--inp)}#div:hover::before,#div:focus-visible::before{background:var(--brand)}
+#div:focus-visible{outline-offset:-2px}
+#main[data-m=read],#main[data-m=edit]{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+#main[data-m=read] :is(#div,#edit),#main[data-m=edit] :is(#div,#read){display:none}
+:fullscreen #top{display:none}:fullscreen #app{grid-template-rows:minmax(0,1fr)}
+@media(max-width:639px) and (orientation:portrait),(max-width:559px){
+#top{padding:6px 10px;gap:2px;flex-wrap:wrap}#top h1{font-size:17px}#top .sw{order:3;flex-basis:100%}#top .sw button{flex:1;justify-content:center}.sw button{padding:0 10px}.sw button span{font-size:14px}.sw svg{display:none}
+#main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,calc(var(--splitv,42)*1%)) 15px minmax(0,1fr)}
+#div{cursor:row-resize;border-inline:0;border-block:1px solid var(--line)}#div::before{width:44px;height:4px}
+.bar{padding:4px 8px}}
+</style>
+<div id="app">
+<header id="top"><h1><button id="lib" title="المكتبة" aria-haspopup="dialog"><span id="bt">شرح السنة للمزني</span><svg class="i"><use href="#i-chevron-down"/></svg></button></h1>
+<button class="ib" id="bmsg" aria-label="ملاحظة للإدارة" title="ملاحظة للإدارة"><svg class="i"><use href="#i-message-square"/></svg></button><button class="ib" id="bme" aria-label="حسابي" title="حسابي"><svg class="i"><use href="#i-user"/></svg></button>
+<div class="sw" role="group" aria-label="طريقة العرض">
+<button data-mode="read" aria-pressed="false"><svg class="i"><use href="#i-book-open"/></svg><span>النص</span></button>
+<button data-mode="both" aria-pressed="true"><svg class="i"><use href="#i-columns-2"/></svg><span>معًا</span></button>
+<button data-mode="edit" aria-pressed="false"><svg class="i"><use href="#i-square-pen"/></svg><span>المحرر</span></button>
+</div></header>
+<main id="main" data-m="both">
+<style>
+#book{flex:1;overflow:auto;overscroll-behavior:contain;padding:8px 24px 96px;font-size:var(--fs,20px);line-height:2.05;position:relative}
+#book>*{max-width:42rem;margin-inline:auto}
+#book h2{font-size:1.25em;font-weight:700;line-height:1.7;margin:1.4em auto .4em;color:var(--brand);scroll-margin-top:12px}
+#book p{margin:0 auto .8em}
+.cv{border-bottom:1px solid var(--line);padding:16px 0 20px;margin-bottom:20px!important}.cv b{display:block;font-size:32px;font-weight:800;line-height:1.3}.cv span{color:var(--ink3);font-size:16px;line-height:1.6}
+.pn{display:inline-block;font-size:13px;line-height:22px;padding:1px 8px 0;border-radius:4px;background:var(--mute);color:var(--ink3);vertical-align:middle;user-select:none;-webkit-user-select:none;margin-inline:2px}
+#book .pm{margin:1.2em auto 0;line-height:1}#book .pm+h2{margin-top:.3em}
+.q{color:var(--brand)}
+mark{background:var(--gold);color:inherit;border-radius:2px}mark.on{outline:2px solid var(--brand)}
+#book h2.s{font-size:1.08em}#book .f{font-size:.78em;line-height:1.8;color:var(--ink3)}#book .v{display:flex;flex-wrap:wrap;gap:0 2em;justify-content:center;text-align:center}#book .v span:not([class]){flex:1 1 12em}.un{color:var(--err)}#book sup{font-size:.6em;color:var(--brand)}
+#book.big>:is(p,h2){content-visibility:auto;contain-intrinsic-size:auto 160px}
+#find input{flex:1;height:40px;border:1px solid var(--inp);border-radius:4px;background:var(--bg);padding:0 12px;font-size:16px}#find output{color:var(--ink3);font-size:14px;white-space:nowrap;padding:0 6px}
+#pick{position:absolute;inset-inline:12px;bottom:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;z-index:3}#pick .btn{box-shadow:var(--sh)}
+#pick .sec{background:var(--bg)}#read{position:relative}
+</style>
+<section class="pane" id="read" aria-label="نص الكتاب">
+<div class="bar"><select class="sel" id="toc" aria-label="الفهرس"></select>
+<button class="ib" id="bfind" aria-label="بحث في النص" title="بحث في النص" aria-pressed="false"><svg class="i"><use href="#i-search"/></svg></button>
+<button class="ib" id="baa" aria-label="خيارات القراءة" title="خيارات القراءة"><svg class="i"><use href="#i-a-large-small"/></svg></button>
+<button class="ib" data-full="read"></button></div>
+<div class="bar" id="find" hidden><input id="q" type="search" placeholder="ابحث في الكتاب، بتشكيل أو بدونه" aria-label="كلمة البحث" enterkeyhint="search"><output id="qn"></output>
+<button class="ib" id="qp" aria-label="النتيجة السابقة" title="السابقة"><svg class="i"><use href="#i-chevron-up"/></svg></button><button class="ib" id="qx" aria-label="النتيجة التالية" title="التالية"><svg class="i"><use href="#i-chevron-down"/></svg></button><button class="ib" id="qc" aria-label="إغلاق البحث" title="إغلاق"><svg class="i"><use href="#i-x"/></svg></button></div>
+<article id="book" tabindex="0">
+<div class="cv"><b>شرح السنة</b><span>للإمام المزني، ٢٢ صفحة</span></div>
+<p class=pm><span class="pn" data-p="1">ص ١</span></p>
+<h2 id="h1">بِسم الله الرَّحْمَن الرَّحِيم</h2>
+<p>أخبرنَا الْفَقِيه الإِمَام شمس الدّين أَبُو الْعِزّ يُوسُف بن عمر بن أبي نصر الهكاري فِي شهر صفر سنة سِتّ عشرَة وسِتمِائَة قَالَ حَدثنَا الشَّيْخ الإِمَام الْحَافِظ الثِّقَة بَقِيَّة السّلف أَبُو إِسْحَاق إِبْرَاهِيم بن عُثْمَان بن عِيسَى بن درباس الماراني من لَفظه بالموصل فِي تَاسِع عشر من جُمَادَى الأولى سنة إِحْدَى عشرَة وسِتمِائَة قَالَ أخبرنَا الشَّيْخ الصَّالح الْعَالم أَبُو عبد الله مُحَمَّد بن أَحْمد بن حمد بن مفرج بن غياث الأرتاحي راءتي عَلَيْهِ بفسطاط مصر قَالَ أخبرنَا الشَّيْخ الْمسند الْعَالم أَبُو الْحسن عَليّ بن الْحُسَيْن بن عمر الْموصِلِي الْفراء فِيمَا أذن فِيهِ لي ح</p>
+<p>قَالَ الشَّيْخ إِبْرَاهِيم بن عُثْمَان وَأخْبرنَا الشَّيْخ الإِمَام الْفَقِيه الْحَافِظ أَبُو طَاهِر أَحْمد بن مُحَمَّد بن أَحْمد بن مُحَمَّد بن إِبْرَاهِيم بن سلفة الْأَصْبَهَانِيّ السلَفِي فِي كِتَابه إِلَيْنَا من الْإسْكَنْدَريَّة فِي ربيع الآخر سنة أَربع وَسبعين وَخَمْسمِائة <span class="pn" data-p="2">ص ٢</span> قَالَ أخبرنَا الشريف أَبُو مُحَمَّد عبد الْملك بن الْحسن بن بتنة الْأنْصَارِيّ بِمَكَّة بِقِرَاءَتِي عَلَيْهِ فِي سنة تسع وَتِسْعين وَأَرْبَعمِائَة قَالَا أخبرنَا ابو عبد الله الْحُسَيْن ابْن عَليّ النسوى الْفَقِيه قدم علينا مَكَّة اخبرنى أَبُو مُحَمَّد إِسْمَاعِيل بن رَجَاء ابْن سعيد الْعَسْقَلَانِي بعسقلان أَخْبرنِي أَبُو الْحُسَيْن مُحَمَّد بن أَحْمد بن عبد الرَّحْمَن الْمَلْطِي وَأَبُو أَحْمد مُحَمَّد بن مُحَمَّد بن عبد الرَّحِيم القيسراني قَالَا أخبرنَا أَحْمد بن بكر اليازوري قَالَ حَدثنِي الْحسن بن عَليّ اليازوري الْفَقِيه حَدثنِي عَليّ بن عبد الله الْحلْوانِي قَالَ كنت بطرابلس الْمغرب فَذكرت أَنا وَأَصْحَاب لنا السّنة إِلَى أَن ذكرنَا أَبَا <span class="pn" data-p="3">ص ٣</span> إِبْرَاهِيم الْمُزنِيّ رَحمَه الله فَقَالَ بعض أَصْحَابنَا بَلغنِي أَنه كَانَ يتَكَلَّم فِي الْقُرْآن وَيقف عِنْده وَذكر آخر أَنه يَقُوله إِلَى ان اجْتمع مَعنا قوم آخَرُونَ فغم النَّاس ذَلِك غما شَدِيدا فكتبنا إِلَيْهِ كتابا نُرِيد أَن نستعلم مِنْهُ يكْتب إِلَيْنَا شرح السّنة فِي الْقدر والإرجاء وَالْقُرْآن والبعث والنشور والموازين وَفِي النّظر فَكتب إِلَيْنَا</p>
+<p class=pm><span class="pn" data-p="4">ص ٤</span></p>
+<h2 id="h2">بِسم الله الرَّحْمَن الرَّحِيم</h2>
+<p>عصمنا الله وَإِيَّاكُم بالتقوى ووفقنا وَإِيَّاكُم لموافقة الْهدى أما بعد فَإنَّك أصلحك الله سَأَلتنِي أَن أوضح لَك من السّنة أمرا تصبر نَفسك على التَّمَسُّك بِهِ وتدرأ بِهِ عَنْك شبه الْأَقَاوِيل وزيغ محدثات الضَّالّين وَقد شرحت لَك منهاجا موضحا منيرا لم آل نَفسِي وَإِيَّاك فِيهِ نصحا بدأت فِيهِ بِحَمْد الله ذِي الرشد والتسديد</p>
+<p>الْحَمد لله أَحَق من ذكر وَأولى من شكر وَعَلِيهِ أثني الْوَاحِد الصَّمد الَّذِي لَيْسَ لَهُ صَاحِبَة وَلَا ولد جلّ عَن المثيل فَلَا شَبيه لَهُ وَلَا عديل السَّمِيع الْبَصِير الْعَلِيم الْخَبِير المنيع الرفيع</p>
+<p class=pm><span class="pn" data-p="5">ص ٥</span></p>
+<h2 id="h3">الْعُلُوّ</h2>
+<p>1 - عَال على عَرْشه فِي مجده بِذَاتِهِ وَهُوَ دَان بِعِلْمِهِ من خلقه أحَاط علمه بالأمور وأنفذ فِي خلقه سَابق الْمَقْدُور وَهُوَ الْجواد الغفور <span class="q">﴿يعلم خَائِنَة الْأَعْين وَمَا تخفي الصُّدُور﴾</span></p>
+<p class=pm><span class="pn" data-p="6">ص ٦</span></p>
+<h2 id="h4">الْقَضَاء وَالْقدر</h2>
+<p>2 - فالخلق عاملون بسابق علمه ونافذون لما خلقهمْ لَهُ من خير وَشر لَا يملكُونَ لأَنْفُسِهِمْ من الطَّاعَة نفعا وَلَا يَجدونَ إِلَى صرف الْمعْصِيَة عَنْهَا دفعا</p>
+<h2 id="h5">الْمَلَائِكَة</h2>
+<p>3 - خلق الْخلق بمشيئته عَن غير حَاجَة كَانَت بِهِ فخلق الْمَلَائِكَة جَمِيعًا لطاعته وجبلهم على عِبَادَته فَمنهمْ مَلَائِكَة بقدرته للعرش حاملون وَطَائِفَة مِنْهُم حول عَرْشه يسبحون وَآخَرُونَ بِحَمْدِهِ يقدسون وَاصْطفى مِنْهُم رسلًا إِلَى رسله وَبَعض مدبرون لأَمره</p>
+<h2 id="h6">آدم عَلَيْهِ السَّلَام</h2>
+<p>4 - ثمَّ خلق آدم بِيَدِهِ وَأَسْكَنَهُ جنته وَقبل ذَلِك للْأَرْض خلقه وَنَهَاهُ عَن <span class="pn" data-p="7">ص ٧</span> شَجَرَة قد نفذ قَضَاؤُهُ عَلَيْهِ بأكلها ثمَّ ابتلاه بِمَا نَهَاهُ عَنهُ مِنْهَا ثمَّ سلط عَلَيْهِ عدوه فأغواه عَلَيْهَا وَجعل أكله لَهَا إِلَى الأَرْض سَببا فَمَا وجد إِلَى ترك أكلهَا سَبِيلا وَلَا عَنهُ لَهَا مذهبا</p>
+<h2 id="h7">الْجنَّة وَالنَّار</h2>
+<p>5 - ثمَّ خلق للجنة من ذُريَّته أَهلا فهم بأعمالها بمشيئته عاملون وبقدرته وبإرادته ينفذون</p>
+<p>وَخلق من ذُريَّته للنار أَهلا فخلق لَهُم أعينا لَا يبصرون بهَا وآذانا لَا يسمعُونَ بهَا وَقُلُوبًا لَا يفقهُونَ بهَا فهم بذلك عَن الْهدى محجوبون وبأعمال أهل النَّار بسابق قدره يعْملُونَ</p>
+<h2 id="h8">الْإِيمَان</h2>
+<p>6 - وَالْإِيمَان قَول وَعمل مَعَ اعْتِقَاده بالجنان قَول بِاللِّسَانِ وَعمل <span class="pn" data-p="8">ص ٨</span> بالجوارح والأركان وهما سيان ونظامان وقرينان لَا نفرق بَينهمَا لَا إِيمَان إِلَّا بِعَمَل وَلَا عمل إِلَّا بِإِيمَان</p>
+<p>والمؤمنون فِي الْإِيمَان يتفاضلون وبصالح الْأَعْمَال هم متزايدون وَلَا يخرجُون بِالذنُوبِ من الْإِيمَان وَلَا يكفرون بركوب كَبِيرَة وَلَا عصيان وَلَا نوجب لمحسنهم الْجنان بعد من أوجب لَهُ النَّبِي صلى الله عَلَيْهِ وَسلم وَلَا نشْهد على مسيئهم بالنَّار</p>
+<h2 id="h9">الْقُرْآن</h2>
+<p>7 - وَالْقُرْآن كَلَام الله عز وَجل وَمن لَدنه وَلَيْسَ بمخلوق <span class="pn" data-p="9">ص ٩</span> فيبيد</p>
+<h2 id="h10">الصِّفَات</h2>
+<p>8 - وكلمات الله وقدرة الله ونعته وَصِفَاته كاملات غير مخلوقات دائمات أزليات وَلَيْسَت بمحدثات فتبيد وَلَا كَانَ رَبنَا نَاقِصا فيزيد</p>
+<p>جلت صِفَاته عَن شبه صِفَات المخلوقين وَقصرت عَنهُ فطن <span class="pn" data-p="10">ص ١٠</span> الواصفين قريب بالإجابة عِنْد السُّؤَال بعيد بالتعزز لَا ينَال</p>
+<p>عَال على عَرْشه بَائِن من خلقه مَوْجُود وَلَيْسَ بمعدوم وَلَا بمفقود</p>
+<h2 id="h11">الْآجَال</h2>
+<p>9 - والخلق ميتون بآجالهم عِنْد نفاد أَرْزَاقهم وَانْقِطَاع آثَارهم</p>
+<h2 id="h12">الْقَبْر</h2>
+<p>10 - ثمَّ هم بعد الضغطة فِي الْقُبُور مساءلون</p>
+<p class=pm><span class="pn" data-p="11">ص ١١</span></p>
+<h2 id="h13">النشور والحساب</h2>
+<p>11 - وَبعد البلى منشورون وَيَوْم الْقِيَامَة إِلَى رَبهم مَحْشُورُونَ ولدى الْعرض عَلَيْهِ محاسبون بِحَضْرَة الموازين وَنشر صحف الدَّوَاوِين أَحْصَاهُ الله ونسوه فِي يَوْم كَانَ مِقْدَاره خمسين ألف سنة لَو كَانَ غير الله عز وَجل الْحَاكِم بَين خلقه لكنه الله يَلِي الحكم بَينهم بعدله بِمِقْدَار القائلة فِي الدُّنْيَا وَهُوَ أسْرع الحاسبين كَمَا بدأه لَهُم من شقاوة <span class="pn" data-p="12">ص ١٢</span> وسعادة يَوْمئِذٍ يعودون فريق فِي الْجنَّة وفريق فِي السعير</p>
+<h2 id="h14">الْجنَّة</h2>
+<p>12 - وَأهل الْجنَّة يَوْمئِذٍ فِي الْجنَّة يتنعمون وبصنوف اللَّذَّات يتلذذون وبأفضل الكرامات يحبرون</p>
+<h2 id="h15">الرُّؤْيَة</h2>
+<p>13 - فهم حِينَئِذٍ إِلَى رَبهم ينظرُونَ لَا يمارون فِي النّظر إِلَيْهِ وَلَا يَشكونَ فوجوههم بكرامته ناضرة وأعينهم بفضله إِلَيْهِ ناظرة فِي نعيم دَائِم مُقيم و <span class="q">﴿لَا يمسهم فِيهَا نصب وَمَا هم مِنْهَا بمخرجين﴾</span> <span class="pn" data-p="13">ص ١٣</span> أكلهَا دَائِم وظلها تِلْكَ عُقبى الَّذِي اتَّقوا وعقبى الْكَافرين النَّار وَأهل الْجحْد <span class="q">﴿عَن رَبهم يَوْمئِذٍ لمحجوبون﴾</span> وَفِي النَّار يسجرون <span class="q">﴿لبئس مَا قدمت لَهُم أنفسهم أَن سخط الله عَلَيْهِم وَفِي الْعَذَاب هم خَالدُونَ﴾</span> و <span class="q">﴿لَا يقْضى عَلَيْهِم فيموتوا وَلَا يُخَفف عَنْهُم من عَذَابهَا كَذَلِك نجزي كل كفور﴾</span> الْآيَة خلا من شَاءَ الله من الْمُوَحِّدين إخراجهم مِنْهَا</p>
+<p class=pm><span class="pn" data-p="14">ص ١٤</span></p>
+<h2 id="h16">طَاعَة الْأَئِمَّة والأمراء وَمنع الْخُرُوج عَلَيْهِم</h2>
+<p>14 - وَالطَّاعَة لأولي الْأَمر فِيمَا كَانَ عِنْد الله عز وَجل مرضيا وَاجْتنَاب مَا كَانَ عِنْد الله مسخطا</p>
+<p>وَترك الْخُرُوج عِنْد تعديهم وجورهم وَالتَّوْبَة إِلَى الله عز وَجل كَيْمَا يعْطف بهم على رعيتهم</p>
+<h2 id="h17">الْإِمْسَاك عَن تَكْفِير أهل الْقبْلَة</h2>
+<p>15 - والإمساك عَن تَكْفِير أهل الْقبْلَة والبراءة مِنْهُم فِيمَا <span class="pn" data-p="15">ص ١٥</span> أَحْدَثُوا مَا لم يبتدعوا ضلالا فَمن ابتدع مِنْهُم ضلالا كَانَ على أهل الْقبْلَة خَارِجا وَمن الدّين مارقا ويتقرب إِلَى الله عز وَجل بِالْبَرَاءَةِ مِنْهُ ويهجر ويحتقر وتجتنب غدته فَهِيَ أعدى من غُدَّة الجرب</p>
+<h2 id="h18">الصَّحَابَة</h2>
+<p>16 - وَيُقَال بِفضل خَليفَة رَسُول الله صلى الله عَلَيْهِ وَسلم أبي بكر الصّديق رَضِي الله عَنهُ فَهُوَ أفضل الْخلق وأخيرهم بعد النَّبِي صلى الله عَلَيْهِ وَسلم ونثني بعده بالفاروق وَهُوَ عمر بن الْخطاب رَضِي الله عَنهُ فهما وزيرا رَسُول الله صلى الله عَلَيْهِ وَسلم وضجيعاه فِي قَبره وجليساه فِي الْجنَّة ونثلث بِذِي النورين <span class="pn" data-p="16">ص ١٦</span> عُثْمَان بن عَفَّان رَضِي الله عَنهُ ثمَّ بِذِي الْفضل والتقى عَليّ بن أبي طَالب رَضِي الله عَنْهُم أَجْمَعِينَ</p>
+<p>ثمَّ البَاقِينَ من الْعشْرَة الَّذين أوجب لَهُم رَسُول الله صلى الله عَلَيْهِ وَسلم الْجنَّة ونخلص لكل رجل مِنْهُم من الْمحبَّة بِقدر الَّذِي أوجب لَهُم رَسُول الله صلى الله عَلَيْهِ وَسلم من التَّفْضِيل ثمَّ ل سَائِر أَصْحَابه من بعدهمْ رَضِي الله عَنْهُم أَجْمَعِينَ</p>
+<p><span class="pn" data-p="17">ص ١٧</span> وَيُقَال بفضلهم ويذكرون بمحاسن أفعالهم ونمسك عَن الْخَوْض فِيمَا شجر بَينهم فهم خِيَار أهل الأَرْض بعد نَبِيّهم ارتضاهم الله عز وَجل لنَبيه وخلقهم أنصارا لدينِهِ فَم أَئِمَّة الدّين وأعلام الْمُسلمين ف رَحْمَة الله عَلَيْهِم أَجْمَعِينَ</p>
+<h2 id="h19">الصَّلَاة وَرَاء الْأَئِمَّة وَالْجهَاد مَعَهم وَالْحج</h2>
+<p>18 - وَلَا يتْرك حُضُور صَلَاة الْجُمُعَة وصلاتها مَعَ بر هَذِه الْأمة وفاجرها لَازم مَا كَانَ من الْبِدْعَة بريا فَإِن ابتدع ضلالا فَلَا صَلَاة <span class="pn" data-p="18">ص ١٨</span> خَلفه وَالْجهَاد مَعَ كل إِمَام عدل أَو جَائِر وَالْحج</p>
+<p class=pm><span class="pn" data-p="19">ص ١٩</span></p>
+<h2 id="h20">قصر الصَّلَاة وَالِاخْتِيَار بَين الصّيام والإفطار فِي الْأَسْفَار</h2>
+<p>19 - وإقصار الصَّلَاة فِي الْأَسْفَار وَالِاخْتِيَار فِيهِ بَين الصّيام والإفطار فِي الْأَسْفَار إِن شَاءَ صَامَ وَإِن شَاءَ أفطر</p>
+<h2 id="h21">اجْتِمَاع أَئِمَّة الْهدى الماضين على هَذِه المقالات</h2>
+<p>20 - هَذِه مقالات وأفعال اجْتمع عَلَيْهَا الماضون الْأَولونَ من أَئِمَّة الْهدى وبتوفيق الله اعْتصمَ بهَا التابعون قدوة ورضى وجانبوا التَّكَلُّف فِيمَا كفوا فسددوا بعون الله ووفقوا لم يَرْغَبُوا عَن الِاتِّبَاع فيقصروا وَلم يُجَاوِزُوهُ تزيدا فيعتدوا</p>
+<p>فَنحْن بِاللَّه واثقون وَعَلِيهِ متوكلون وَإِلَيْهِ فِي اتِّبَاع آثَارهم راغبون</p>
+<p class=pm><span class="pn" data-p="20">ص ٢٠</span></p>
+<h2 id="h22">الْمُحَافظَة على أَدَاء الْفَرَائِض والرواتب وَاجْتنَاب الْمُحرمَات</h2>
+<p>ف هَذَا شرح السّنة تحريت كشفها وأوضحتها فَمن وَفقه الله للْقِيَام بِمَا أبنته مَعَ معونته لَهُ بِالْقيامِ على أَدَاء فَرَائِضه بِالِاحْتِيَاطِ فِي النَّجَاسَات وإسباغ الطَّهَارَة على الطَّاعَات وَأَدَاء الصَّلَوَات على الاستطاعات وإيتاء الزَّكَاة على أهل الْجدَّات وَالْحج على أهل الْجدّة والاستطاعات وَصِيَام الشَّهْر لأهل الصحات وَخمْس صلوَات سنّهَا رَسُول الله صلى الله عَلَيْهِ وَسلم من بعد الصَّلَوَات صَلَاة الْوتر فِي كل لَيْلَة <span class="pn" data-p="21">ص ٢١</span> وركعتي الْفجْر وَصَلَاة الْفطر والنحر وَصَلَاة كسوف الشَّمْس وَالْقَمَر إِذا نزل وَصَلَاة الاسْتِسْقَاء مَتى وَجب</p>
+<p>وَاجْتنَاب الْمَحَارِم والاحتراز من النميمة وَالْكذب والغيبة وَالْبَغي بِغَيْر الْحق وَأَن يُقَال على الله مَا لَا يعلم كل هَذَا كَبَائِر مُحرمَات</p>
+<p>والتحري فِي المكاسب والمطاعم والمحارم والمشارب والملابس وَاجْتنَاب الشَّهَوَات فَإِنَّهَا دَاعِيَة لركوب الْمُحرمَات</p>
+<p>فَمن رعى حول الْحمى فَإِنَّهُ يُوشك أَن يواقع الْحمى</p>
+<p>فَمن يسر لهَذَا فَإِنَّهُ من الدّين على هدى وَمن الرَّحْمَة على رَجَاء ووفقنا الله وَإِيَّاك إِلَى سَبيله الأقوم بمنه الجزيل الأقدم وجلاله الْعلي <span class="pn" data-p="22">ص ٢٢</span> الأكرم وَالسَّلَام عَلَيْكُم وَرَحْمَة الله وَبَرَكَاته وعَلى من قَرَأَ علينا السَّلَام وَلَا ينَال سَلام الله الضَّالّين وَالْحَمْد لله رب الْعَالمين</p>
+<p>نجزت الرسَالَة بِحَمْد الله وَمِنْه وصلواته على مُحَمَّد وَآله وَأَصْحَابه وأزواجه الطاهرات وَسلم كثيرا كثيرا</p>
+</article>
+<div id="pick" hidden><button class="btn" id="move"><svg class="i"><use href="#i-square-arrow-left"/></svg>نقل إلى المحرر</button><button class="btn sec" id="cite"><svg class="i"><use href="#i-copy"/></svg>نسخ مع العزو</button></div>
+</section>
+<button id="div" role="separator" aria-label="تغيير مساحة النص والمحرر" aria-valuemin="20" aria-valuemax="80" aria-valuenow="50"></button>
+<style>
+#tools{display:flex;align-items:center;gap:2px;padding:4px 12px;border-bottom:1px solid var(--line);background:var(--soft);overflow-x:auto;scrollbar-width:none}#tools::-webkit-scrollbar{display:none}
+#tools i{flex:none;width:1px;height:24px;background:var(--line);margin:0 4px}#tools .sel{flex:none}
+#blk{width:118px}#fsz{width:78px}
+@container(min-width:600px){#tools{flex-wrap:wrap}}
+#sheet{flex:1;overflow:auto;overscroll-behavior:contain;padding:16px 24px 32px;cursor:text;display:flex;flex-direction:column}
+#sheet>*{width:100%;max-width:46rem;margin-inline:auto}
+#title{border:0;background:none;font-size:26px;font-weight:700;padding:4px 0;outline:0}#title:focus-visible{outline:0}
+::placeholder{color:var(--ink3);opacity:1}
+#ed{flex:1;display:flex}
+.tiptap{flex:1;outline:0!important;font-size:18px;line-height:1.9;overflow-wrap:anywhere;padding-bottom:40px}
+.tiptap>:first-child{margin-top:8px}.tiptap p{margin:0 0 .5em}.tiptap :is(h1,h2,h3,h4){line-height:1.5;margin:.9em 0 .3em;font-weight:700}.tiptap h1{font-size:1.6em}.tiptap h2{font-size:1.35em}.tiptap h3{font-size:1.18em}.tiptap h4{font-size:1em}
+.tiptap blockquote{margin:.8em 0;padding:12px 16px;background:var(--tint);border-radius:8px}.tiptap blockquote>:last-child{margin:0}
+.tiptap :is(ul,ol){padding-inline-start:1.6em;margin:0 0 .5em}.tiptap li p{margin:0}
+.tiptap ul[data-type=taskList]{list-style:none;padding:0}.tiptap ul[data-type=taskList] li{display:flex;gap:10px}.tiptap li>label input{width:20px;height:20px;accent-color:var(--pri);margin:7px 0 0}.tiptap li>div{flex:1}.tiptap li[data-checked=true]>div{color:var(--ink3);text-decoration:line-through}
+.tiptap table{border-collapse:collapse;width:100%;table-layout:fixed;margin:0}.tiptap .tableWrapper{overflow-x:auto;margin:.8em 0}.tiptap :is(td,th){border:1px solid var(--inp);padding:6px 10px;vertical-align:top;position:relative}.tiptap th{background:var(--mute);text-align:start}.tiptap :is(td,th) p{margin:0}.tiptap .selectedCell{background:var(--tint2)}
+.tiptap a{color:var(--brand)}.tiptap hr{border:0;border-top:2px solid var(--line);margin:1.2em 0}.tiptap pre{background:var(--mute);border-radius:8px;padding:12px;overflow:auto;font-family:monospace;font-size:15px}.tiptap mark{color:#161616}
+.tiptap .is-editor-empty:first-child::before{content:attr(data-placeholder);color:var(--ink3);float:inline-start;height:0;pointer-events:none}
+#foot{display:flex;justify-content:space-between;gap:12px;padding:6px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--ink3)}#foot .bad{color:var(--err)}
+[popover]{position:fixed;inset:auto;margin:0;border:0;border-radius:8px;background:var(--bg);color:var(--ink);box-shadow:var(--sh);padding:8px;max-width:calc(100vw - 16px)}
+.menu button{display:flex;width:100%;min-width:200px;align-items:center;gap:10px;min-height:42px;border:0;border-radius:4px;background:none;padding:0 12px;text-align:start;cursor:pointer}.menu a{display:flex;align-items:center;min-height:42px;padding:0 12px;border-radius:4px;color:inherit;text-decoration:none}.menu a:hover{background:var(--mute)}.menu button:hover{background:var(--mute)}.menu button:disabled{opacity:.4}
+.pal:popover-open{display:grid;grid-template-columns:repeat(5,40px);gap:4px}.pal button{height:40px;border:1px solid var(--line);border-radius:4px;cursor:pointer}.pal .no{grid-column:1/-1;background:none}
+.row{display:flex;gap:8px;align-items:center}.row input{height:42px;border:1px solid var(--inp);border-radius:4px;background:var(--bg);padding:0 12px;flex:1;width:220px}
+#toast{position:fixed;inset-inline:16px;bottom:24px;margin-inline:auto;width:fit-content;max-width:calc(100vw - 32px);background:light-dark(#161616,#f3f4f6);color:light-dark(#fff,#161616);border-radius:8px;padding:6px 8px 6px 8px;padding-inline-start:16px;display:flex;align-items:center;gap:12px;z-index:9;min-height:48px}
+#toast button{border:0;background:none;font-weight:700;color:light-dark(#88d8ad,#166a45);min-height:40px;padding:0 10px;cursor:pointer}
+@media(max-width:559px){#book{padding-inline:16px}#sheet{padding:8px 16px 24px}#title{font-size:21px}.tiptap{font-size:17px}#tools{padding-inline:8px}.cv b{font-size:27px}}
+</style>
+<section class="pane" id="edit" aria-label="المحرر">
+<div class="bar"><select class="sel" id="notes" aria-label="ملفاتي"></select>
+<button class="ib" id="add" aria-label="ملف جديد" title="ملف جديد"><svg class="i"><use href="#i-plus"/></svg></button>
+<button class="ib" id="exp" aria-label="تصدير ونسخ" title="تصدير ونسخ"><svg class="i"><use href="#i-download"/></svg></button>
+<button class="ib" id="del" aria-label="حذف الملف" title="حذف الملف"><svg class="i"><use href="#i-trash-2"/></svg></button>
+<button class="ib" data-full="edit"></button></div>
+<div id="tools" role="toolbar" aria-label="أدوات التنسيق"></div>
+<div id="sheet"><input id="title" aria-label="عنوان الملف" placeholder="عنوان الملف" autocomplete="off"><div id="ed"></div></div>
+<div id="foot"><span id="wc"></span><span id="st" role="status">جارٍ التحميل…</span></div>
+</section>
+</main>
+</div>
+<div id="p-aa" popover class="menu"><div class="row"><button id="fm" aria-label="تصغير الخط" style="min-width:0;justify-content:center">تصغير</button><b id="fv"></b><button id="fp" aria-label="تكبير الخط" style="min-width:0;justify-content:center">تكبير</button></div><button id="tk"></button></div>
+<div id="p-col" popover class="pal" aria-label="لون النص"></div>
+<div id="p-hl" popover class="pal" aria-label="لون التظليل"></div>
+<div id="p-tab" popover class="menu"></div>
+<div id="p-me" popover class="menu"><b id="mname" style="display:block;padding:6px 12px"></b><a href="account.html">حسابي</a><button id="mbooks">المكتبة وكتبي المرفقة</button><button id="mguest" hidden>تعليقات سابقة في الجهاز</button><a href="../admin/" id="madmin" hidden>لوحة الإدارة</a><a href="privacy.php" target="_blank">الشروط والإفصاح</a><button id="mout">تسجيل الخروج</button></div>
+<div id="p-exp" popover class="menu"><button data-x="docx">تنزيل ملف Word</button><button data-x="md">تنزيل ملف Markdown</button><button data-x="copy">نسخ بالتنسيق</button><hr style="border:0;border-top:1px solid var(--line);margin:6px 0"><button data-x="bak">نسخة احتياطية لكل الملفات</button><button id="br">استعادة نسخة احتياطية</button></div><input type="file" id="bf" accept=".json,application/json" hidden aria-label="ملف النسخة الاحتياطية">
+<div id="p-link" popover><form class="row" id="lf"><input id="lu" dir="ltr" inputmode="url" placeholder="https://" aria-label="عنوان الرابط"><button class="btn">إدراج</button><button type="button" class="btn sec" id="lx">إزالة</button></form></div>
+<style>
+dialog{border:0;border-radius:8px;padding:0;width:min(720px,calc(100vw - 24px));max-height:min(860px,calc(100% - 24px));background:var(--bg);color:var(--ink);box-shadow:var(--sh);overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#0d121c99}
+#dh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 10px;padding-inline:20px 10px;background:var(--bg);border-bottom:1px solid var(--line)}#dh h2{flex:1;margin:0;font-size:20px}
+.dv{padding:16px 20px 24px}.dv h3{font-size:18px;margin:28px 0 6px}.dv h3:first-child{margin-top:0}.dv p{margin:0 0 12px;color:var(--ink2);line-height:1.65}
+.bk{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}.bk .o{flex:1;display:grid;gap:2px;text-align:start;border:0;border-radius:4px;background:none;padding:10px 12px;cursor:pointer}.bk .o:hover{background:var(--mute)}.bk .o[aria-current]{background:var(--tint2)}.bk .o b{font-size:17px}.bk .o span{font-size:14px;color:var(--ink3)}
+.ask{padding:10px 12px;flex-wrap:wrap}.ask span{flex:1 1 240px}.btn.bad{background:#b42318}
+.lim{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:0 0 4px}.lim>*{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}.lim dd{font-weight:700;text-align:end;padding-inline-start:16px}
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:10px}.fl label{display:grid;gap:4px;font-size:14px;font-weight:500}.fl :is(input,select),#px{height:44px;width:100%;border:1px solid var(--inp);border-radius:4px;background:var(--bg);padding:0 12px;font-size:16px;font-weight:400}
+.dv textarea{display:block;width:100%;height:190px!important;resize:vertical;padding:12px!important;border:1px solid var(--inp);border-radius:4px;background:var(--soft);color:var(--ink);font:15px/1.7 Tajawal,sans-serif}
+.dv details{margin-top:12px}.dv summary{cursor:pointer;min-height:36px;color:var(--brand);font-weight:500}
+#dz{border:2px dashed var(--inp);border-radius:8px;padding:20px;display:grid;justify-items:center;gap:8px;text-align:center;cursor:pointer;background:var(--tint)}#dz:focus-within{outline:2px solid var(--ink);outline-offset:2px}#dz span{font-size:14px;color:var(--ink3)}
+.er{color:var(--err)!important;min-height:1.5em;margin:8px 0 0!important}#rep{border-top:1px solid var(--line);margin-top:20px;padding-top:20px;scroll-margin-top:64px}#rw{padding-inline-start:20px;margin:0 0 12px;line-height:1.7}#rw .bad{color:var(--err);font-weight:700}
+#rv{max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:4px 0 14px;line-height:1.9}#rv h2{font-size:18px;color:var(--brand);margin:6px 0}#rv p{margin:0 0 6px;color:var(--ink)}.ac{display:flex;flex-wrap:wrap;gap:8px}
+#shelf h3{margin:18px 0 4px;font-size:16px;color:var(--ink3)}#shelf h3:first-child{margin-top:0}.tag{border-radius:4px;padding:2px 9px;font-size:14px;background:var(--mute);color:var(--ink2);white-space:nowrap}.tag.g{background:var(--tint2);color:var(--brand)}.tag.r{color:var(--err)}.tag.y{background:light-dark(#fef0c7,#4e1d09);color:light-dark(#93370d,#fec84b)}
+.dv .inf{margin:2px 12px 6px;font-size:14px;color:var(--ink3);white-space:pre-wrap}.fl label.w{grid-column:1/-1}.dv #rn,.dv #mb{height:110px!important;background:var(--bg)}
+.hd{display:flex;align-items:center;padding:10px 20px;padding-inline-end:10px;border-bottom:1px solid var(--line)}.hd h2{flex:1;margin:0;font-size:20px}.msg{border-top:1px solid var(--line);padding:12px 0}.msg .inf{margin:0 0 6px}.msg p{white-space:pre-wrap}.rep{background:var(--tint2);border-radius:4px;padding:10px 12px}#askd{max-width:460px}
+#bmsg{position:relative}#bmsg.dot::after{content:"";position:absolute;top:8px;inset-inline-end:8px;width:9px;height:9px;border-radius:9px;background:#d92d20}#st a{color:var(--brand)}
+</style>
+<dialog id="msgd" aria-labelledby="mt"><div class="hd"><h2 id="mt">ملاحظة للإدارة</h2><button class="ib" id="mx" aria-label="إغلاق"><svg class="i"><use href="#i-x"/></svg></button></div><div class="dv"><form id="mf"><p>عن: <b id="mc"></b></p><p class="inf" id="mq" style="margin:0 0 10px"></p><textarea id="mb" maxlength="3000" aria-label="نص الملاحظة" placeholder="خطأ في النص، أو سؤال، أو اقتراح"></textarea><p class="er" id="me" role="alert"></p><button class="btn">إرسال</button></form><div id="ml" style="margin-top:18px"></div></div></dialog>
+<dialog id="askd" data-keep="1" aria-labelledby="at"><div class="dv"><h3 id="at"></h3><p id="ab"></p><div class="ac" id="aa"></div></div></dialog>
+<dialog id="library" aria-labelledby="lt">
+<div id="dh"><button class="ib" id="lb" aria-label="رجوع إلى المكتبة" title="رجوع"><svg class="i"><use href="#i-arrow-right"/></svg></button><h2 id="lt">المكتبة</h2><button class="ib" id="lc" aria-label="إغلاق" title="إغلاق"><svg class="i"><use href="#i-x"/></svg></button></div>
+<div class="dv" id="v-list"><div id="shelf"></div><button class="btn" id="na" style="margin-top:16px"><svg class="i"><use href="#i-plus"/></svg>إرفاق كتاب</button></div>
+<div class="dv" id="v-add" hidden>
+<h3>الصيغ والحدود</h3>
+<dl class="lim"><dt>EPUB: ارفعه مباشرة، ولا يحتاج إلى برومبت</dt><dd>حتى ١٠٠٠ صفحة</dd><dt>PDF نصي أو Word: بالبرومبت</dt><dd>٢٠ صفحة في الدفعة</dd><dt>PDF مصوّر أو صور: بالبرومبت</dt><dd>١٠ صفحات في الدفعة</dd><dt>الكتاب الواحد</dt><dd>الأفضل ٣٠٠، والأعلى ١٠٠٠</dd></dl>
+<h3>جهّز البرومبت</h3>
+<p>انسخه وأرسله مع ملف الكتاب إلى Claude أو أي نموذج يقرأ الملفات. وبعد كل دفعة اكتب له «أكمل».</p>
+<div class="fl"><label>عنوان الكتاب<input id="pt" autocomplete="off"></label><label>المؤلف<input id="pa" autocomplete="off"></label><label>من صفحة<input id="p1" inputmode="numeric" autocomplete="off"></label><label>إلى صفحة<input id="p2" inputmode="numeric" autocomplete="off"></label><label style="grid-column:1/-1">نوع الملف<select id="pk"><option value="text">نص يمكن تحديده (PDF نصي أو Word)</option><option value="scan">مصوّر (PDF ممسوح أو صور)</option></select></label></div>
+<p id="ph"></p>
+<button class="btn" id="pc"><svg class="i"><use href="#i-copy"/></svg>نسخ البرومبت</button>
+<details id="pd"><summary>عرض البرومبت</summary><textarea id="pp" readonly aria-label="نص البرومبت"></textarea></details>
+<h3>ارفع الناتج</h3>
+<label id="dz"><svg class="i"><use href="#i-upload"/></svg><b>اختر ملف EPUB أو ملفات الدفعات</b><span>‎.epub أو ‎.md أو ‎.txt، ويمكن اختيار عدة دفعات معًا فتُرتَّب بأرقام صفحاتها</span><input type="file" id="if" class="sr" multiple accept=".epub,.md,.markdown,.txt,application/epub+zip,text/markdown,text/plain"></label>
+<details><summary>أو ألصق النص هنا</summary><textarea id="px" aria-label="نص الكتاب" placeholder="ألصق رد النموذج كاملًا، ويمكنك لصق عدة دفعات متتالية"></textarea><button class="btn sec" id="pg" style="margin-top:8px">فحص النص</button></details>
+<p class="er" id="ie" role="alert"></p>
+<div id="rep" hidden><h3>نتيجة الفحص</h3><p id="rs"></p><ul id="rw"></ul><div class="fl"><label>العنوان<input id="rt" autocomplete="off"></label><label>المؤلف<input id="ra" autocomplete="off"></label><label class="w">المصدر أو الطبعة (مطلوب)<input id="rsrc" autocomplete="off" maxlength="300"></label><label class="w">ملاحظتك للإدارة (مطلوبة)<textarea id="rn" maxlength="3000" placeholder="من أين أخذت الكتاب؟ ولماذا تريد اعتماده؟ وهل فيه نقص أو خطأ تعرفه؟"></textarea></label></div><b>معاينة</b><div id="rv"></div><p>النموذج قد يخطئ في النقل، فقابل صفحات منه بالأصل قبل إرساله. وتراه الإدارة وأنت فقط حتى يُعتمد.</p><p id="mn"></p><div class="ac"><button class="btn" id="ma" hidden>إضافته إلى الكتاب نفسه</button><button class="btn" id="sv">إرسال للمراجعة</button></div><p class="er" id="ie2" role="alert"></p></div>
+</div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="net.js"></script>
+<script src="tiptap.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

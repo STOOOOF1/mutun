@@ -1,1 +1,8 @@
 node_modules/
+__pycache__/
+mutun-app/private/config.php
+mutun-app/private/storage/*
+!mutun-app/private/storage/.htaccess
+!mutun-app/private/storage/backups/
+mutun-app/private/storage/backups/*
+!mutun-app/private/storage/backups/.gitkeep

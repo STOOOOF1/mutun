@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تسجيل الدخول</title><link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="ui.css"></head>
+<body class="plain"><main class="card ">
+<section id="login"><h1>تسجيل الدخول</h1><p class="mut">شرح السنة للمزني: النص والتدوين</p>
+<p class="err" id="e" role="alert" hidden></p>
+<form id="f"><label>اسم المستخدم أو البريد أو الجوال<input id="login-id" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+<label>كلمة السر<input id="pw" name="password" type="password" autocomplete="current-password" required></label>
+<label class="chk"><input type="checkbox" id="rem"><span>تذكّرني على هذا الجهاز</span></label>
+<button class="btn">دخول</button></form>
+<p style="margin-top:16px"><a id="forgot" href="#" target="_blank" rel="noopener">نسيت كلمة المرور؟ راسل الإدارة</a></p>
+<p>ليس لديك حساب؟ <a href="register.html">سجّل حسابًا جديدًا</a></p><p class="mut"><a href="privacy.php">الشروط والإفصاح</a></p></section>
+<section id="change" hidden><h1>اختر كلمة سر جديدة</h1><p>دخلت بكلمة سر مؤقتة من الإدارة. اختر كلمة سر خاصة بك للمتابعة.</p><p class="err" id="ce" role="alert" hidden></p>
+<form id="cf"><label>كلمة السر المؤقتة<input id="c0" type="password" autocomplete="current-password" required></label><label>كلمة السر الجديدة (٨ أحرف فأكثر)<input id="c1" type="password" autocomplete="new-password" minlength="8" required></label><label>تأكيد كلمة السر الجديدة<input id="c2" type="password" autocomplete="new-password" required></label><button class="btn">حفظ ومتابعة</button></form></section>
+</main><script src="net.js"></script><script src="pages.js"></script></body></html>
