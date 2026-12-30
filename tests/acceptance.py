@@ -15,7 +15,7 @@ with sync_playwright() as p:
     def page(c,u): g=c.new_page(); g.on('console',lambda m:errs.append(m.text[:200]) if m.type=='error' and 'Failed to load resource' not in m.text else None); g.goto(B+u); return g
     def call(g,a,d=None,get=False,hdr=True):
         return g.evaluate("""async([a,d,get])=>{try{await MT.get('me');return await (get?MT.get(a,d||{}):MT.api(a,d||{}))}catch(e){return{ok:false,error:e.error,message:e.message,suggest:e.suggest}}}""",[a,d,get])
-    def ready(g): g.wait_for_function("document.querySelector('.tiptap')?.contentEditable==='true'",timeout=15000)
+    def ready(g): g.wait_for_function("()=>document.querySelector('.tiptap')?.contentEditable==='true'",timeout=15000)
     def st(g,t='متزامن',ms=15000):
         try: g.wait_for_function("t=>document.querySelector('#st').textContent.includes(t)",arg=t,timeout=ms); return True
         except Exception: return False
