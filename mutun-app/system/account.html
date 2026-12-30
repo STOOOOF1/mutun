@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حسابي</title><link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="ui.css"></head>
+<body class="plain"><main class="card wide">
+<section id="account" hidden><p><a href="./">العودة إلى الكتاب</a></p><h1>حسابي</h1><p class="mut" id="who"></p><p id="msg" role="status" hidden></p>
+<h2>بياناتي</h2><form id="pf"><label>الاسم الظاهر<input id="name" maxlength="80" required></label><label>البريد الإلكتروني<input id="email" type="email" dir="ltr" required></label><label>رقم الجوال<input id="phone" type="tel" dir="ltr" required></label><button class="btn">حفظ البيانات</button></form>
+<h2>كلمة السر</h2><form id="cf"><label>كلمة السر الحالية<input id="c0" type="password" autocomplete="current-password" required></label><label>كلمة السر الجديدة<input id="c1" type="password" autocomplete="new-password" minlength="8" required></label><label>تأكيد الجديدة<input id="c2" type="password" autocomplete="new-password" required></label><button class="btn">تغيير كلمة السر</button><p class="mut" style="margin:0">تغييرها ينهي جلساتك في الأجهزة الأخرى.</p></form>
+<h2>أجهزتي وجلساتي</h2><div id="ses"></div><p style="margin-top:12px"><button class="btn sec" id="endall">إنهاء كل الجلسات الأخرى</button></p>
+<h2>بياناتي المحفوظة</h2><p>نزّل نسخة من تعليقاتك وكتبك وسجل استخدامك في ملف واحد. ويمكن استعادة التعليقات منه في النظام.</p><div class="acts"><button class="btn sec" id="dlx">تنزيل بياناتي</button><a class="btn sec" id="wadel" target="_blank" rel="noopener">طلب حذف حسابي</a></div>
+<p class="mut" id="pv" style="margin-top:16px"></p></section>
+</main><script src="net.js"></script><script src="pages.js"></script></body></html>

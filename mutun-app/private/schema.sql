@@ -1,0 +1,139 @@
+-- جداول نظام متون. ينشئها install.php، ويمكن استيرادها يدويًا.
+CREATE TABLE IF NOT EXISTS users (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  display_name VARCHAR(80) NOT NULL,
+  username VARCHAR(30) NOT NULL,
+  username_key VARCHAR(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  email VARCHAR(190) NOT NULL,
+  email_key VARCHAR(190) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  pass_hash VARCHAR(255) NOT NULL,
+  must_change TINYINT NOT NULL DEFAULT 0,
+  role VARCHAR(10) NOT NULL DEFAULT 'student',
+  status VARCHAR(10) NOT NULL DEFAULT 'active',
+  rev BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  privacy_version VARCHAR(40) NOT NULL DEFAULT '',
+  privacy_at DATETIME NULL,
+  created_at DATETIME NOT NULL,
+  last_login_at DATETIME NULL,
+  last_seen_at DATETIME NULL,
+  UNIQUE KEY u_name (username_key), UNIQUE KEY u_email (email_key), UNIQUE KEY u_phone (phone)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS privacy_versions (
+  version VARCHAR(40) NOT NULL PRIMARY KEY,
+  body MEDIUMTEXT NOT NULL,
+  created_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS remember_tokens (
+  selector CHAR(24) NOT NULL PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  token_hash CHAR(64) NOT NULL,
+  prev_hash CHAR(64) NOT NULL DEFAULT '',
+  rotated_at DATETIME NOT NULL,
+  expires_at DATETIME NOT NULL,
+  KEY k_user (user_id),
+  CONSTRAINT f_rem_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS sessions (
+  id CHAR(64) NOT NULL PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  csrf CHAR(40) NOT NULL,
+  selector CHAR(24) NULL,
+  ip VARCHAR(45) NOT NULL,
+  ua VARCHAR(255) NOT NULL,
+  created_at DATETIME NOT NULL,
+  seen_at DATETIME NOT NULL,
+  KEY k_user (user_id), KEY k_seen (seen_at),
+  CONSTRAINT f_ses_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS throttle (
+  k CHAR(64) NOT NULL PRIMARY KEY,
+  hits INT UNSIGNED NOT NULL,
+  first_at DATETIME NOT NULL,
+  until_at DATETIME NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS notes (
+  user_id INT UNSIGNED NOT NULL,
+  id VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  title VARCHAR(300) NOT NULL DEFAULT '',
+  body MEDIUMTEXT NOT NULL,
+  updated BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  rev BIGINT UNSIGNED NOT NULL,
+  op VARCHAR(40) NOT NULL DEFAULT '',
+  deleted TINYINT NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL,
+  changed_at DATETIME NOT NULL,
+  logged_at DATETIME NULL,
+  PRIMARY KEY (user_id, id), KEY k_rev (user_id, rev),
+  CONSTRAINT f_note_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS books (
+  id VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+  user_id INT UNSIGNED NULL,
+  title VARCHAR(200) NOT NULL,
+  author VARCHAR(200) NOT NULL DEFAULT '',
+  source VARCHAR(300) NOT NULL DEFAULT '',
+  note TEXT NOT NULL,
+  pages INT UNSIGNED NOT NULL DEFAULT 0,
+  bytes INT UNSIGNED NOT NULL DEFAULT 0,
+  body MEDIUMTEXT NOT NULL,
+  status VARCHAR(10) NOT NULL DEFAULT 'pending',
+  reason TEXT NULL,
+  version INT UNSIGNED NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL,
+  updated_at DATETIME NOT NULL,
+  decided_at DATETIME NULL,
+  KEY k_user (user_id), KEY k_status (status),
+  CONSTRAINT f_book_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS messages (
+  id VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  book_id VARCHAR(40) NOT NULL DEFAULT '',
+  book_title VARCHAR(200) NOT NULL DEFAULT '',
+  place VARCHAR(200) NOT NULL DEFAULT '',
+  quote TEXT NOT NULL,
+  body TEXT NOT NULL,
+  reply TEXT NULL,
+  status VARCHAR(10) NOT NULL DEFAULT 'open',
+  seen TINYINT NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL,
+  replied_at DATETIME NULL,
+  KEY k_user (user_id), KEY k_status (status),
+  CONSTRAINT f_msg_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS events (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NULL,
+  type VARCHAR(30) NOT NULL,
+  detail VARCHAR(255) NOT NULL DEFAULT '',
+  ip VARCHAR(45) NOT NULL,
+  ua VARCHAR(255) NOT NULL,
+  created_at DATETIME NOT NULL,
+  KEY k_time (created_at), KEY k_user (user_id, created_at), KEY k_type (type, created_at),
+  CONSTRAINT f_ev_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS admin_log (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  admin_id INT UNSIGNED NULL,
+  action VARCHAR(30) NOT NULL,
+  target VARCHAR(255) NOT NULL DEFAULT '',
+  reason TEXT NULL,
+  ip VARCHAR(45) NOT NULL,
+  created_at DATETIME NOT NULL,
+  KEY k_time (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS settings (
+  k VARCHAR(40) NOT NULL PRIMARY KEY,
+  v VARCHAR(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
