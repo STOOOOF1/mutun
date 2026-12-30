@@ -52,15 +52,16 @@ $GET = [   // الاسم => [الصلاحية، الدالة]
     while ($n = $s->fetch()) { $size += strlen($n['body']); if ($out && $size > 4000000) { $more = true; break; } $out[] = note_row($n); $rev = (int)$n['rev']; }
     return ['notes' => $out, 'rev' => $rev, 'more' => $more || count($out) === 200];
   }],
-  'books.list' => ['user', function ($in, $c) {
-    $r = q("SELECT b.id,b.user_id,b.title,b.author,b.source,b.pages,b.status,b.version,b.reason,b.note,b.created_at,b.updated_at,b.decided_at,u.display_name owner FROM books b LEFT JOIN users u ON u.id=b.user_id WHERE b.status='approved' OR b.user_id=? ORDER BY b.title", [$c[0]['id']])->fetchAll();
-    return ['books' => array_map(function ($b) use ($c) {
-      $mine = (int)$b['user_id'] === (int)$c[0]['id'];
+  'books.list' => ['any', function ($in, $c) {   // الزائر يرى الكتب المعتمدة وحدها
+    $uid = $c ? (int)$c[0]['id'] : 0;
+    $r = q("SELECT b.id,b.user_id,b.title,b.author,b.source,b.pages,b.status,b.version,b.reason,b.note,b.created_at,b.updated_at,b.decided_at,u.display_name owner FROM books b LEFT JOIN users u ON u.id=b.user_id WHERE b.status='approved' OR b.user_id=? ORDER BY b.title", [$uid])->fetchAll();
+    return ['books' => array_map(function ($b) use ($uid) {
+      $mine = $uid && (int)$b['user_id'] === $uid;
       return ['id' => $b['id'], 'title' => $b['title'], 'author' => $b['author'], 'source' => $b['source'], 'pages' => (int)$b['pages'], 'status' => $b['status'], 'version' => (int)$b['version'], 'owner' => $b['owner'] ?? '', 'mine' => $mine, 'created' => $b['created_at']] + ($mine ? ['note' => $b['note'], 'reason' => $b['reason'] ?? '', 'decided' => $b['decided_at']] : []);
     }, $r)];
   }],
-  'books.text' => ['user', function ($in, $c) {
-    $b = row("SELECT body,version FROM books WHERE id=? AND (status='approved' OR user_id=? OR ?='admin')", [id_in($in), $c[0]['id'], $c[0]['role']]) ?? fail('gone', 'الكتاب غير متاح.', 404);
+  'books.text' => ['any', function ($in, $c) {   // الزائر يقرأ المعتمد وحده
+    $b = row("SELECT body,version FROM books WHERE id=? AND (status='approved' OR user_id=? OR ?='admin')", [id_in($in), $c ? (int)$c[0]['id'] : 0, $c ? $c[0]['role'] : '']) ?? fail('gone', 'الكتاب غير متاح.', 404);
     return ['text' => $b['body'], 'version' => (int)$b['version']];
   }],
   'messages.list' => ['user', function ($in, $c) {

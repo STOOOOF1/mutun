@@ -1,6 +1,6 @@
 // يحفظ ملفات الواجهة في الجهاز لتفتح دون إنترنت. لا يمس طلبات الخادم (api) ولا صفحات الإدارة.
 // غيّر رقم النسخة عند كل تحديث للملفات.
-const V='mutun-app-1';
+const V='mutun-app-2';
 const FILES=['./','index.html','app.js','net.js','pages.js','ui.css','fonts.css','login.html','tiptap.js','docx.js','fflate.js','manifest.webmanifest','icons/icon-192.png',
   ...[400,500,700,800].flatMap(w=>['arabic','latin'].map(l=>`fonts/tajawal-${l}-${w}-normal.woff2`))];
 const OK=new Set(FILES.map(f=>new URL(f,self.registration.scope).pathname));

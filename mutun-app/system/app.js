@@ -212,6 +212,7 @@ const count=()=>{const n=(ed.getText().match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu)
 /* ---------- الحفظ: في الجهاز فورًا، ثم المزامنة مع حساب الطالب في الخادم ----------
    كل ملف له سجل مستقل في localStorage وفي IndexedDB معًا، باسم صاحب الحساب.
    dirty: فيه تعديل لم يُرفع. base: رقم آخر نسخة رآها الجهاز من الخادم. ops: محاولات الرفع التي لم يصل ردها. */
+const guestMode=new URLSearchParams(location.search).has('guest')||!!ls.get('guest',0);if(guestMode)ls.set('guest',1);
 let notes=new Map(),cur=null,uid=null,me=null,net='load',busy=false,again=false,timer,dead={},synced=false,asked=false,since=0,bigMsg='',leaving=false;
 const owner=()=>uid||ls.get('uid','local');
 const idb=new Promise(y=>{try{const r=indexedDB.open('shs',1);r.onupgradeneeded=()=>r.result.createObjectStore('n');r.onsuccess=()=>y(r.result);r.onerror=()=>y(null)}catch{y(null)}});
@@ -233,6 +234,7 @@ function status(){
   const n=[...notes.values()].filter(n=>n.dirty).length;
   if(lost)say('ذاكرة الجهاز ممتلئة، صدّر نسخة احتياطية الآن',1);
   else if(!ready)say('جارٍ التحميل…');
+  else if(net==='guest'){say('وضع الزائر: تدويناتك في هذا الجهاز فقط وقد تضيع، ');const a=document.createElement('a');a.href='#';a.textContent='حمّلها الآن';a.onclick=e=>{e.preventDefault();backup()};$('st').append(a)}
   else if(net==='auth'){say((n?'محفوظ في الجهاز. ':'')+'انتهت الجلسة، ',1);const a=document.createElement('a');a.href='login.html';a.textContent='سجّل الدخول للمزامنة';$('st').append(a)}
   else if(bigMsg)say('محفوظ في الجهاز، ولم يُرفع: '+bigMsg,1);
   else if(n)say(off()||net==='err'||!synced?`محفوظ في الجهاز، ويُرفع عند الاتصال${n>1?` (${ar(n)} ملفات)`:''}`:'محفوظ في الجهاز، وجارٍ الرفع…');
@@ -412,10 +414,10 @@ function pullBook(x){
   if(!pulls.has(x.id))pulls.set(x.id,MT.get('books.text',{id:x.id},{ms:90000}).then(r=>{x.text=r.text;x.tv=r.version;if(books.get(x.id)===x)return bput(x)}).finally(()=>pulls.delete(x.id)));
   return pulls.get(x.id)}
 async function booksSync(){
-  if(!uid||off()||net==='auth')return;if(bbusy){bmore=true;return}bbusy=true;bmore=false;let wait=0;
+  if((!uid&&net!=='guest')||off()||net==='auth')return;if(bbusy){bmore=true;return}bbusy=true;bmore=false;let wait=0;
   try{
-    for(const id of Object.keys(bdead)){try{await MT.api('books.delete',{id})}catch(e){if(e.error!=='locked')throw e;toast(e.message)}delete bdead[id];ls.set('bdead:'+uid,bdead)}
-    for(const x of [...books.values()])if(x.dirty&&!x.fail&&books.has(x.id)){const u=x.updated;
+    for(const id of uid?Object.keys(bdead):[]){try{await MT.api('books.delete',{id})}catch(e){if(e.error!=='locked')throw e;toast(e.message)}delete bdead[id];ls.set('bdead:'+uid,bdead)}
+    for(const x of uid?[...books.values()]:[])if(x.dirty&&!x.fail&&books.has(x.id)){const u=x.updated;
       try{const r=await MT.api('books.save',{id:x.id,title:x.title,author:x.author,source:x.source,note:x.note,text:x.text},{ms:120000});x.status=r.status;x.version=x.tv=r.version;x.reason='';if(x.updated===u)delete x.dirty;else bmore=true}
       catch(e){if(['net','auth','csrf','server','wait'].includes(e.error))throw e;x.fail=e.message;toast('لم يُرسل الكتاب: '+e.message)}
       if(books.has(x.id))await bput(x);shelf()}
@@ -575,7 +577,7 @@ const track=(type,detail='')=>{if(uid&&!off())MT.api('track',{type,detail:detail
 $('bme').onclick=e=>pop('p-me',e.currentTarget);
 $('mbooks').onclick=()=>{shut();$('lib').click()};
 const ask=(title,body,opts)=>new Promise(y=>{const d=$('askd');$('at').textContent=title;$('ab').textContent=body;$('aa').replaceChildren(...opts.map(([t,v,c])=>MT.el('button',{class:'btn '+(c||''),onclick:()=>{d.close();y(v)}},t)));d.oncancel=e=>{e.preventDefault()};d.showModal()});
-$('mout').onclick=async()=>{shut();
+$('mout').onclick=async()=>{shut();if(net==='guest'){ls.set('guest',0);location.replace('login.html');return}
   if(off())return toast('تسجيل الخروج يحتاج إلى اتصال بالإنترنت');
   leaving=true;for(let i=0;i<40&&busy;i++)await new Promise(r=>setTimeout(r,250));
   if(net!=='auth'){await flush();for(let i=0;i<40&&bbusy;i++)await new Promise(r=>setTimeout(r,250));await booksSync()}
@@ -597,29 +599,30 @@ async function guest(force){
   for(const n of g){if(![...notes.values()].some(x=>same2(x,n))){const x={id:newId(),title:n.title||'',body:n.body,updated:n.updated||Date.now(),base:0,dirty:true};notes.set(x.id,x);await put(x)}await drop(n.id,'local')}
   $('mguest').hidden=true;if(cur?.blank)cur=null;start();list();later(0);toast('دُمجت التعليقات في حسابك')}
 $('mguest').onclick=()=>{shut();guest(true)};
+$('mdown').onclick=()=>{shut();backup()};
 
 /* ---------- البدء: من الخادم، أو من نسخة الجهاز عند انقطاع الاتصال ---------- */
-async function local(){if(ready)return;const o=owner();if(o==='local')return;const m=await stored(o);if(ready)return;dead=ls.get('dead:'+o,{});bdead=ls.get('bdead:'+o,{});for(const[k,n]of m)if(!notes.has(k)&&!dead[k])notes.set(k,n);start();list();booksLocal()}
+async function local(){if(ready)return;const o=owner();if(o==='local'&&!guestMode)return;const m=await stored(o);if(ready)return;dead=ls.get('dead:'+o,{});bdead=ls.get('bdead:'+o,{});for(const[k,n]of m)if(!notes.has(k)&&!dead[k])notes.set(k,n);start();list();booksLocal()}
 let joining=false;
 async function join(){
   if(joining||uid&&net!=='auth')return;joining=true;
   try{
     const last=ls.get('uid',null),r=await MT.get('me',{},{ms:12000}),u=r.user;
-    if(!u){if(ready){net='auth';status()}else location.replace('login.html');return}
+    if(!u){if(guestMode){net='guest';$('mname').textContent='زائر';$('madmin').hidden=true;$('bmsg').hidden=true;$('na').hidden=true;$('mdown').hidden=false;toast('أنت زائر: تدويناتك تُحفظ في هذا الجهاز فقط، حمّل نسخة منها حتى لا تضيع');$('mout').textContent='تسجيل الدخول';await local();start();booksSync();status()}else if(ready){net='auth';status()}else location.replace('login.html');return}
     if(u.must_change)return location.replace('login.html');
     if(last&&last!==u.id&&ready){ls.set('uid',u.id);return location.reload()}
-    ls.set('uid',u.id);if(last!==u.id)notes=new Map();uid=u.id;me=u;ls.set('role',u.role);net='ok';
+    ls.set('guest',0);ls.set('uid',u.id);if(last!==u.id)notes=new Map();uid=u.id;me=u;ls.set('role',u.role);net='ok';
     $('mname').textContent=u.name;$('madmin').hidden=u.role!=='admin';$('bmsg').classList.toggle('dot',r.replies>0);
     await local();const n=notes.size;since=n?ls.get('rev:'+uid,0):0;if(Date.now()-ls.get('full:'+uid,0)>864e5){since=0;ls.set('full:'+uid,Date.now())}
     await flush();booksSync();track('open_app');guest();
   }catch(e){net='err';if(!ls.get('uid',null)){say('تعذّر الاتصال. تحتاج أول مرة إلى الإنترنت.',1);setTimeout(join,5000)}else{await local();status();setTimeout(join,10000)}}
   finally{joining=false}
 }
-const wake=()=>{if(!uid||net==='auth')join();else{status();list();later(200);booksSync()}};
+const wake=()=>{if(net==='guest'){status();list();booksSync()}else if(!uid||net==='auth')join();else{status();list();later(200);booksSync()}};
 addEventListener('online',wake);addEventListener('offline',()=>{status();list()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else wake()});
 setInterval(()=>{if(!document.hidden&&uid&&!off()&&net!=='auth')later(0)},45000);
-if(!ls.get('uid',null)&&off())location.replace('login.html');
+if(!ls.get('uid',null)&&off()&&!guestMode)location.replace('login.html');
 setTimeout(local,off()?0:2500);join();
 
 /* نسخة احتياطية في ملف */
