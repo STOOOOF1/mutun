@@ -57,13 +57,21 @@ jobs:
                   try: sftp.mkdir(cur)
                   except OSError: pass
           count = 0
-          for root, dirs, files in os.walk('dist'):
-              rel = os.path.relpath(root, 'dist')
-              remote = target if rel == '.' else target + '/' + rel.replace(os.sep, '/')
-              mkdirs(remote)
-              for f in files:
-                  sftp.put(os.path.join(root, f), remote + '/' + f)
-                  count += 1
+          def upload(local_root, remote_root, skip=()):
+              global count
+              for root, dirs, files in os.walk(local_root):
+                  rel = os.path.relpath(root, local_root)
+                  remote = remote_root if rel == '.' else remote_root + '/' + rel.replace(os.sep, '/')
+                  mkdirs(remote)
+                  for f in files:
+                      relpath = f if rel == '.' else rel.replace(os.sep, '/') + '/' + f
+                      if relpath in skip:
+                          continue
+                      sftp.put(os.path.join(root, f), remote + '/' + f)
+                      count += 1
+          upload('dist', target)
+          # خادم الحسابات والمزامنة، دون مسّ إعدادات الخادم السرية ودون اختباراته
+          upload('../api', target + '/api', skip=('private/config.php', 'tests/run.php'))
           print('رُفع', count, 'ملفًا إلى', target)
           sftp.close(); t.close()
           PY

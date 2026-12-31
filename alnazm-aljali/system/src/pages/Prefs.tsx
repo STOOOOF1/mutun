@@ -11,10 +11,11 @@ import { Confirm, DateField, Modal, Seg } from '../components/ui';
 import { ExclusionApply } from '../components/ExclusionApply';
 import { VerseText } from '../components/Verse';
 import { ImportButtons } from '../components/ImportFlow';
+import { AccountSection } from '../components/Account';
 import { APP_VERSION, BUILD_COMMIT, BUILD_DATE, CHANNEL_LABEL } from '../lib/build';
 
 export function PrefsPage() {
-  const { state, today, update, replace, toast, storage, go } = useApp();
+  const { state, today, update, replace, toast, storage, go, auth } = useApp();
   const [exNext, setExNext] = useState<Exclusions | null>(null);
   const [newDate, setNewDate] = useState<Day>(today);
   const [rFrom, setRFrom] = useState<Day>(today);
@@ -43,9 +44,11 @@ export function PrefsPage() {
       <div className="page-head"><div><div className="eyebrow">تخصيص وبيانات</div><h1 className="page-title">الإعدادات</h1></div></div>
       <div className="stack">
 
+        <AccountSection />
+
         <section className="panel stack" aria-labelledby="p-data">
           <h2 id="p-data" className="h2"><IShield /> إنجازاتي ونسختي الاحتياطية</h2>
-          <div className="banner banner-info"><IAlert /><span>بياناتك محفوظة في هذا المتصفح فقط، وقد تضيع بمسح بيانات الموقع أو تغيير الجهاز. على iPhone قد يحذف Safari بيانات المواقع غير المستخدمة لمدة، ويقلّ ذلك عند إضافة الموقع إلى الشاشة الرئيسية. صدّر نسخة احتياطية بانتظام.</span></div>
+          <div className="banner banner-info"><IAlert /><span>{auth === 'user' ? 'تقدمك متزامن مع حسابك على الخادم، ونسخة منه في هذا المتصفح للعمل دون إنترنت.' : 'بياناتك محفوظة في هذا الجهاز فقط، وقد تضيع بمسح بيانات الموقع أو تغيير الجهاز.'} على iPhone قد يحذف Safari بيانات المواقع غير المستخدمة لمدة، ويقلّ ذلك عند إضافة الموقع إلى الشاشة الرئيسية. صدّر نسخة احتياطية بانتظام.</span></div>
           <div className="row">
             <button className="btn btn-primary" onClick={doExport}><IDown /> تحميل إنجازاتي</button>
             <ImportButtons />
