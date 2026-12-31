@@ -69,7 +69,7 @@ export function Onboarding() {
               <input id="onb-name" className="input" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="name" placeholder="الاسم كما تحب أن تُنادى به"
                 onKeyDown={(e) => { if (e.key === 'Enter' && canNext) setStep(1); }} />
             </div>
-            <p className="hint">كل بياناتك تُحفظ في هذا المتصفح فقط، ويمكنك تصديرها في أي وقت.</p>
+            <p className="hint">إن كنت زائرًا فبياناتك في هذا الجهاز فقط، وبحسابك تُزامَن مع الخادم. ويمكنك تصديرها في أي وقت.</p>
             <div className="panel-quiet row between" style={{ padding: 12 }}>
               <span className="small">لديك ملف إنجازات من جهاز آخر؟</span>
               <div className="row"><ImportButtons /></div>
