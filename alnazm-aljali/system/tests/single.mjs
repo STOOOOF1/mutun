@@ -1,0 +1,20 @@
+// فحص سريع للصفحة المفردة (dist-single/index.html): تحميل بلا أخطاء، الخطوط مضمّنة، الإعداد الأول يعمل
+import { chromium } from 'playwright';
+const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+await p.goto('file://' + process.cwd() + '/dist-single/index.html');
+await p.getByLabel('ما اسمك يا طالب العلم؟').fill('تجربة');
+await p.getByRole('button', { name: /التالي/ }).click();
+await p.getByRole('button', { name: /التالي/ }).click();
+await p.getByRole('button', { name: /التالي/ }).click();
+await p.getByRole('button', { name: /التالي/ }).click();
+await p.getByRole('button', { name: 'ابدأ الرحلة' }).click();
+await p.getByRole('button', { name: 'إظهار قائمة التبويبات' }).click();
+await p.getByRole('link', { name: /المنظومة كاملة/ }).click();
+await p.locator('.vr').first().waitFor();
+await p.waitForTimeout(800);
+const fonts = await p.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family + f.weight));
+const n = await p.locator('.vr').count();
+console.log(JSON.stringify({ errors: errs, fonts, rows: n }));
+await b.close();
+if (errs.length || n !== 971) process.exit(1);
