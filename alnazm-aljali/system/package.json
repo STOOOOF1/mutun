@@ -8,7 +8,7 @@
     "gen": "node scripts/parse-poem.mjs",
     "dev": "node scripts/build.mjs --serve",
     "build": "node scripts/build.mjs",
-    "test": "node --import tsx --test tests/core.test.ts",
+    "test": "node --import tsx --test tests/core.test.ts tests/sync.test.ts",
     "e2e": "node tests/e2e.mjs",
     "typecheck": "tsc --noEmit"
   },
