@@ -1,0 +1,42 @@
+name: النظم الجلي — فحص طلبات الدمج
+
+on:
+  pull_request:
+    paths:
+      - 'alnazm-aljali/**'
+      - '.github/workflows/jly-*.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jly-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: alnazm-aljali/system
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: alnazm-aljali/system/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: بناء النسخة الثابتة
+        run: npm run build
+        env:
+          APP_CHANNEL: stable
+      - name: بناء النسخة التجريبية
+        run: npm run build
+        env:
+          APP_CHANNEL: beta
+      - name: التحقق من بصمة نص المنظومة
+        run: |
+          node -e "const v=require('./src/data/poem.json').poemVersion; console.log('poemVersion:', v); if (v !== 'nazm-jali-ihmirar-2c519a9fb31f1de4') { console.error('تغيّرت بصمة نص المنظومة!'); process.exit(1); }"

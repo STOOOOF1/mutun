@@ -1,0 +1,81 @@
+name: النظم الجلي — نشر النسخة التجريبية
+
+on:
+  push:
+    branches: [beta]
+    paths:
+      - 'alnazm-aljali/**'
+      - '.github/workflows/jly-beta.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jly-deploy-beta
+  cancel-in-progress: false
+
+jobs:
+  deploy-beta:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: alnazm-aljali/system
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: alnazm-aljali/system/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: بناء النسخة التجريبية
+        run: npm run build
+        env:
+          APP_CHANNEL: beta
+      - name: الرفع بـ SFTP (دون مسح المجلد)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          TARGET_DIR: ${{ vars.BETA_DIR }}
+        run: |
+          pip install --quiet paramiko
+          python3 - <<'PY'
+          import io, os, paramiko
+          key = paramiko.Ed25519Key.from_private_key(io.StringIO(os.environ['SSH_PRIVATE_KEY']))
+          t = paramiko.Transport((os.environ['FTP_SERVER'], 22))
+          t.connect(username=os.environ['FTP_USER'], pkey=key)
+          sftp = paramiko.SFTPClient.from_transport(t)
+          target = os.environ['TARGET_DIR'].strip('/')
+          def mkdirs(path):
+              parts = path.split('/')
+              cur = ''
+              for p in parts:
+                  cur = p if not cur else cur + '/' + p
+                  try: sftp.mkdir(cur)
+                  except OSError: pass
+          count = 0
+          for root, dirs, files in os.walk('dist'):
+              rel = os.path.relpath(root, 'dist')
+              remote = target if rel == '.' else target + '/' + rel.replace(os.sep, '/')
+              mkdirs(remote)
+              for f in files:
+                  sftp.put(os.path.join(root, f), remote + '/' + f)
+                  count += 1
+          print('رُفع', count, 'ملفًا إلى', target)
+          sftp.close(); t.close()
+          PY
+      - name: فحص العنوان بعد الرفع
+        env:
+          BETA_URL: ${{ vars.BETA_URL }}
+        run: |
+          set -e
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$BETA_URL/")
+          echo "الصفحة الرئيسية: $code"
+          test "$code" = "200"
+          curl -fs "$BETA_URL/version.json" -o /tmp/version.json
+          cat /tmp/version.json
+          node -e "const v=require('/tmp/version.json'); if (v.channel !== 'beta') { console.error('القناة المنشورة ليست beta'); process.exit(1); } if (!process.env.GITHUB_SHA.startsWith(v.commit)) { console.error('الالتزام المنشور لا يطابق هذا البناء'); process.exit(1); }"
+          curl -sI "$BETA_URL/sw.js" | grep -i '^cache-control:' | grep -qi 'no-cache' && echo 'sw.js غير مخزّن مؤقتًا ✓'
