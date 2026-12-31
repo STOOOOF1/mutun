@@ -17,6 +17,7 @@ import { NotesPage } from './pages/Notes';
 import { PrefsPage } from './pages/Prefs';
 import { AppendixPage } from './pages/Appendix';
 import { ReportButton } from './components/Report';
+import { AccountForms } from './components/Account';
 
 type NavItem = { r: Route; t: string; I: typeof IHome };
 const NAV: { group: string; items: NavItem[] }[] = [
@@ -43,7 +44,7 @@ const TITLE: Record<Route, string> = Object.fromEntries(NAV.flatMap((g) => g.ite
 const isWide = () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches;
 
 export function App() {
-  const { state, ready, route, go, today, celebrate, update } = useApp();
+  const { state, ready, route, go, today, celebrate, update, auth, user, enterGuest } = useApp();
   const [drawer, setDrawer] = useState(false);
   const [wide, setWide] = useState(isWide);
   const pinned = wide && state.settings.navPinned;
@@ -93,6 +94,17 @@ export function App() {
 
   if (!ready) {
     return <div className="onb" aria-busy="true"><Pattern /><div style={{ textAlign: 'center' }}><BrandMark className="brand-mark" /><p className="muted">جارٍ تحميل رحلتك…</p></div></div>;
+  }
+  // مستخدم جديد بلا ملف محلي: خيار الدخول أو إنشاء حساب أو الدخول كزائر
+  if (!state.profile && auth === 'unknown') {
+    return (<><Pattern /><main className="onb"><div className="onb-card enter stack">
+      <BrandMark className="brand-mark" style={{ margin: '0 auto' }} />
+      <h1 className="onb-title">رحلتي مع النظم الجلي</h1>
+      <p className="muted small" style={{ textAlign: 'center', margin: 0 }}>سجّل دخولك ليصلك تقدمك من أي جهاز، أو ادخل كزائر وبياناتك في جهازك فقط.</p>
+      <AccountForms />
+      <button className="btn btn-block" onClick={enterGuest}>الدخول كزائر</button>
+      <p className="hint" style={{ textAlign: 'center' }}>الزائر يستعمل المنصة كاملة محليًا، ويمكنه إنشاء حساب لاحقًا من الإعدادات فيُرفع تقدمه كما هو.</p>
+    </div></main><Toasts /></>);
   }
   if (!state.profile) return (<><Pattern /><Onboarding /><Toasts /></>);
 
@@ -151,10 +163,20 @@ export function App() {
           {__APP_CHANNEL__ === 'beta' && <div style={{ padding: '8px 12px' }}><ReportButton className="btn btn-sm" /></div>}
           <div className="drawer-foot">
             <span className="num">محفوظ {memorized} من {TOTAL_MAIN}</span>
-            <span>بياناتك في هذا المتصفح فقط · <a href="#prefs" onClick={(e) => { e.preventDefault(); go('prefs'); }} style={{ color: 'var(--navy)' }}>نسخة احتياطية</a></span>
+            <span>{auth === 'user' ? 'تقدمك متزامن مع حسابك' : 'بياناتك في هذا الجهاز فقط'} · <a href="#prefs" onClick={(e) => { e.preventDefault(); go('prefs'); }} style={{ color: 'var(--navy)' }}>نسخة احتياطية</a></span>
           </div>
         </nav>
         <main className="main" id="main">
+          {auth === 'guest' && (
+            <div className="banner banner-info" style={{ margin: '12px 16px 0' }} role="note">
+              <span>أنت زائر: تقدمك محفوظ في هذا الجهاز فقط وقد يضيع بتغييره. <a href="#prefs" onClick={(e) => { e.preventDefault(); go('prefs'); }}>أنشئ حسابًا من الإعدادات</a> ليُحفظ على الخادم ويظهر في أي جهاز.</span>
+            </div>
+          )}
+          {auth === 'user' && user?.mustChange && (
+            <div className="banner banner-info" style={{ margin: '12px 16px 0' }} role="alert">
+              <span>كلمة سرك مؤقتة من الإدارة. <a href="#prefs" onClick={(e) => { e.preventDefault(); go('prefs'); }}>غيّرها من الإعدادات</a> لتستمر المزامنة.</span>
+            </div>
+          )}
           <div key={route}>{page}</div>
         </main>
       </div>
