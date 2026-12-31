@@ -1,0 +1,59 @@
+name: النظم الجلي — نشر النسخة الثابتة
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'alnazm-aljali/**'
+      - '.github/workflows/jly-stable.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jly-deploy-stable
+  cancel-in-progress: false
+
+jobs:
+  deploy-stable:
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: alnazm-aljali/system
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: alnazm-aljali/system/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: بناء النسخة الثابتة
+        run: npm run build
+        env:
+          APP_CHANNEL: stable
+      - name: الرفع بـ SFTP إلى مجلد الثابت (دون مسح المجلد)
+        uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
+        with:
+          host: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          source: alnazm-aljali/system/dist
+          target: ${{ vars.STABLE_DIR }}
+          strip_components: 3
+          rm: false
+      - name: فحص العنوان بعد الرفع
+        env:
+          STABLE_URL: ${{ vars.STABLE_URL }}
+        run: |
+          set -e
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$STABLE_URL/")
+          echo "الصفحة الرئيسية: $code"
+          test "$code" = "200"
+          curl -fs "$STABLE_URL/version.json" -o /tmp/version.json
+          cat /tmp/version.json
+          node -e "const v=require('/tmp/version.json'); if (v.channel !== 'stable') { console.error('القناة المنشورة ليست stable'); process.exit(1); } if (!process.env.GITHUB_SHA.startsWith(v.commit)) { console.error('الالتزام المنشور لا يطابق هذا البناء'); process.exit(1); }"
+          curl -sI "$STABLE_URL/sw.js" | grep -i '^cache-control:' | grep -qi 'no-cache' && echo 'sw.js غير مخزّن مؤقتًا ✓'
