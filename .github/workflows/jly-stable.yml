@@ -35,16 +35,39 @@ jobs:
         run: npm run build
         env:
           APP_CHANNEL: stable
-      - name: الرفع بـ SFTP إلى مجلد الثابت (دون مسح المجلد)
-        uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
-        with:
-          host: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          source: alnazm-aljali/system/dist
-          target: ${{ vars.STABLE_DIR }}
-          strip_components: 3
-          rm: false
+      - name: الرفع بـ SFTP (دون مسح المجلد)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          TARGET_DIR: ${{ vars.STABLE_DIR }}
+        run: |
+          pip install --quiet paramiko
+          python3 - <<'PY'
+          import io, os, paramiko
+          key = paramiko.Ed25519Key.from_private_key(io.StringIO(os.environ['SSH_PRIVATE_KEY']))
+          t = paramiko.Transport((os.environ['FTP_SERVER'], 22))
+          t.connect(username=os.environ['FTP_USER'], pkey=key)
+          sftp = paramiko.SFTPClient.from_transport(t)
+          target = os.environ['TARGET_DIR'].strip('/')
+          def mkdirs(path):
+              parts = path.split('/')
+              cur = ''
+              for p in parts:
+                  cur = p if not cur else cur + '/' + p
+                  try: sftp.mkdir(cur)
+                  except OSError: pass
+          count = 0
+          for root, dirs, files in os.walk('dist'):
+              rel = os.path.relpath(root, 'dist')
+              remote = target if rel == '.' else target + '/' + rel.replace(os.sep, '/')
+              mkdirs(remote)
+              for f in files:
+                  sftp.put(os.path.join(root, f), remote + '/' + f)
+                  count += 1
+          print('رُفع', count, 'ملفًا إلى', target)
+          sftp.close(); t.close()
+          PY
       - name: فحص العنوان بعد الرفع
         env:
           STABLE_URL: ${{ vars.STABLE_URL }}
