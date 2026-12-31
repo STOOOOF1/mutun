@@ -1,0 +1,27 @@
+{
+  "name": "rahlati-nazm-jali",
+  "version": "1.1.0",
+  "private": true,
+  "description": "رحلتي مع النظم الجلي — منصة حفظ ومراجعة منظومة النظم الجلي في الفقه الحنبلي",
+  "type": "module",
+  "scripts": {
+    "gen": "node scripts/parse-poem.mjs",
+    "dev": "node scripts/build.mjs --serve",
+    "build": "node scripts/build.mjs",
+    "test": "node --import tsx --test tests/core.test.ts",
+    "e2e": "node tests/e2e.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "esbuild": "0.25.10",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3"
+  },
+  "engines": { "node": ">=20" }
+}
