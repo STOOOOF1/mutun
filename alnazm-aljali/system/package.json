@@ -17,11 +17,14 @@
     "react-dom": "19.2.0"
   },
   "devDependencies": {
+    "@types/node": "^20.19.43",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
     "esbuild": "0.25.10",
     "tsx": "4.20.6",
     "typescript": "5.9.3"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

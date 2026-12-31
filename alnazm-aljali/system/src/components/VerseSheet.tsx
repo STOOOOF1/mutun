@@ -7,6 +7,7 @@ import { useApp } from '../store';
 import { Modal } from './ui';
 import { VerseText } from './Verse';
 import { IEdit, IRepeat, ITrash } from './icons';
+import { ReportButton } from './Report';
 
 export function VerseSheet({ id, onClose, onFocus }: { id: string; onClose: () => void; onFocus?: (id: string) => void }) {
   const { state, today, act, update, toast } = useApp();
@@ -48,6 +49,7 @@ export function VerseSheet({ id, onClose, onFocus }: { id: string; onClose: () =
           </button>
           {st >= 2 && <button className="btn btn-sm btn-soft" onClick={() => act((x) => recordReview(x, [id], today))}><IRepeat /> راجعتُه</button>}
           {onFocus && <button className="btn btn-sm" onClick={() => { onClose(); onFocus(id); }}>فتح في الحفظ المركّز</button>}
+          {__APP_CHANNEL__ === 'beta' && <ReportButton verse={String(it.n || itemLabel(id))} />}
           <span className="small muted">المراجعات: {v?.rv ?? 0}{v?.lastRv ? ` · آخرها ${fmtGreg(v.lastRv)}` : ''}</span>
         </div>
 

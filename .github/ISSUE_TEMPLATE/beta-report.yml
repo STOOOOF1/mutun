@@ -1,0 +1,32 @@
+name: بلاغ عن النسخة التجريبية — رحلتي مع النظم الجلي
+description: ملاحظة من طالب على النسخة التجريبية (خطأ في النص، أو خلل، أو اقتراح)
+title: "[تجريبي] "
+labels: ["beta-report"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: نوع الملاحظة
+      options:
+        - خطأ في النص
+        - خلل
+        - اقتراح
+    validations:
+      required: true
+  - type: input
+    id: verse
+    attributes:
+      label: رقم البيت (إن وُجد)
+      placeholder: "مثال: ٤٦"
+  - type: textarea
+    id: description
+    attributes:
+      label: الوصف
+      description: ماذا لاحظت؟ وماذا كنت تتوقع؟ لا تكتب اسمك ولا محفوظك ولا ملاحظاتك الخاصة.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: سياق تقني (يُملأ تلقائيًا من زر «أبلغ عن ملاحظة» داخل التطبيق)
+      placeholder: "الصفحة / الإصدار / المتصفح / مقاس الشاشة"

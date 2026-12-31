@@ -11,6 +11,7 @@ import { Confirm, DateField, Modal, Seg } from '../components/ui';
 import { ExclusionApply } from '../components/ExclusionApply';
 import { VerseText } from '../components/Verse';
 import { ImportButtons } from '../components/ImportFlow';
+import { APP_VERSION, BUILD_COMMIT, BUILD_DATE, CHANNEL_LABEL } from '../lib/build';
 
 export function PrefsPage() {
   const { state, today, update, replace, toast, storage, go } = useApp();
@@ -54,6 +55,11 @@ export function PrefsPage() {
             طريقة التخزين: {storage.mode === 'indexeddb' ? 'IndexedDB' : storage.mode === 'localstorage' ? 'localStorage (احتياطية)' : 'الذاكرة فقط — لن تبقى البيانات'} ·
             التخزين الدائم: {storage.persist === 'granted' ? 'مفعّل' : storage.persist === 'denied' ? 'لم يمنحه المتصفح' : storage.persist === 'pending' ? '...' : 'غير مدعوم'}
           </div>
+        </section>
+
+        <section className="panel stack" aria-labelledby="p-ver">
+          <h2 id="p-ver" className="h2">عن هذا الإصدار</h2>
+          <div className="small muted">الإصدار: <span className="num">{APP_VERSION}</span> · القناة: {CHANNEL_LABEL} · الالتزام: <span className="num" dir="ltr">{BUILD_COMMIT}</span> · تاريخ البناء: <span className="num">{BUILD_DATE}</span></div>
         </section>
 
         <section className="panel stack" aria-labelledby="p-disp">
