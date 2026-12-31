@@ -16,6 +16,7 @@ import { StatsPage } from './pages/Stats';
 import { NotesPage } from './pages/Notes';
 import { PrefsPage } from './pages/Prefs';
 import { AppendixPage } from './pages/Appendix';
+import { ReportButton } from './components/Report';
 
 type NavItem = { r: Route; t: string; I: typeof IHome };
 const NAV: { group: string; items: NavItem[] }[] = [
@@ -122,7 +123,7 @@ export function App() {
       <Pattern />
       <header className="appbar">
         <button className="bar-btn" onClick={toggleNav} aria-expanded={open} aria-controls="tabs" aria-label={open ? 'إخفاء قائمة التبويبات' : 'إظهار قائمة التبويبات'} title="قائمة التبويبات"><IMenu /></button>
-        <div className="appbar-title"><BrandMark className="brand-mark" style={{ width: 24, height: 24 }} /><span>{TITLE[route]}</span></div>
+        <div className="appbar-title"><BrandMark className="brand-mark" style={{ width: 24, height: 24 }} /><span>{TITLE[route]}</span>{__APP_CHANNEL__ === 'beta' && <span className="beta-badge">إصدار تجريبي</span>}</div>
         <div className="appbar-date"><b style={{ color: 'var(--ink-2)', fontWeight: 500 }}>{WEEKDAYS_AR[weekday(today)]} {fmtHijri(today)}</b><br />{fmtGreg(today)}</div>
         <FontControl />
       </header>
@@ -147,6 +148,7 @@ export function App() {
               ))}
             </div>
           ))}
+          {__APP_CHANNEL__ === 'beta' && <div style={{ padding: '8px 12px' }}><ReportButton className="btn btn-sm" /></div>}
           <div className="drawer-foot">
             <span className="num">محفوظ {memorized} من {TOTAL_MAIN}</span>
             <span>بياناتك في هذا المتصفح فقط · <a href="#prefs" onClick={(e) => { e.preventDefault(); go('prefs'); }} style={{ color: 'var(--navy)' }}>نسخة احتياطية</a></span>
