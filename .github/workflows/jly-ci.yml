@@ -29,6 +29,10 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - name: فحص خادم الحسابات والمزامنة (PHP)
+        run: |
+          php -l ../api/lib.php && php -l ../api/index.php && php -l ../api/admin.php
+          php ../api/tests/run.php
       - name: بناء النسخة الثابتة
         run: npm run build
         env:
